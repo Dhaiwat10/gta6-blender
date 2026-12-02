@@ -1,0 +1,471 @@
+{
+ "audit": {
+  "floating": [],
+  "buried": [],
+  "corridor": [],
+  "veg_in_struct": [],
+  "placeholder": [],
+  "missing_images": []
+ },
+ "stats": {
+  "rendered_tris": 1500335737,
+  "mesh_objects": 1413,
+  "mesh_instances": 69985,
+  "gn_points": 67416,
+  "empties_instances": 234,
+  "objects_total": 2104,
+  "materials": 308,
+  "images": 140,
+  "texture_images": 140,
+  "texture_mb": 2016.0,
+  "by_category": {
+   "structure": 2,
+   "sign": 28,
+   "vehicle": 1,
+   "house": 5,
+   "boat": 11,
+   "marker": 12,
+   "prop": 148,
+   "pole": 53,
+   "veg": 59637,
+   "islet": 28,
+   "mangrove": 7508,
+   "palm": 120,
+   "litter": 134
+  },
+  "build_seconds": 202
+ },
+ "missing": [],
+ "scatter": [
+  {
+   "name": "VEG_Mangrove_Mangrove_D",
+   "src": "AST_Mangrove_D",
+   "n": 599
+  },
+  {
+   "name": "VEG_Mangrove_Mangrove_B",
+   "src": "AST_Mangrove_B",
+   "n": 2907
+  },
+  {
+   "name": "VEG_Mangrove_Mangrove_C",
+   "src": "AST_Mangrove_C",
+   "n": 2824
+  },
+  {
+   "name": "VEG_Mangrove_Buttonwood_A",
+   "src": "AST_Buttonwood_A",
+   "n": 45
+  },
+  {
+   "name": "VEG_Mangrove_Mangrove_A",
+   "src": "AST_Mangrove_A",
+   "n": 623
+  },
+  {
+   "name": "VEG_Mangrove_SeaGrape_B",
+   "src": "AST_SeaGrape_B",
+   "n": 44
+  },
+  {
+   "name": "VEG_Mangrove_Buttonwood_B",
+   "src": "AST_Buttonwood_B",
+   "n": 47
+  },
+  {
+   "name": "VEG_Mangrove_SeaGrape_A",
+   "src": "AST_SeaGrape_A",
+   "n": 43
+  },
+  {
+   "name": "VEG_Mangrove_Mangrove_Seedling_A",
+   "src": "AST_Mangrove_Seedling_A",
+   "n": 194
+  },
+  {
+   "name": "VEG_Mangrove_Mangrove_Seedling_B",
+   "src": "AST_Mangrove_Seedling_B",
+   "n": 182
+  },
+  {
+   "name": "VEG_Dune_South_SeaOats_C",
+   "src": "AST_SeaOats_C",
+   "n": 267
+  },
+  {
+   "name": "VEG_Dune_South_SeaOats_A",
+   "src": "AST_SeaOats_A",
+   "n": 275
+  },
+  {
+   "name": "VEG_Dune_South_SeaOats_B",
+   "src": "AST_SeaOats_B",
+   "n": 246
+  },
+  {
+   "name": "VEG_Dune_South_GrassTuft_B",
+   "src": "AST_GrassTuft_B",
+   "n": 133
+  },
+  {
+   "name": "VEG_Dune_South_GrassTuft_A",
+   "src": "AST_GrassTuft_A",
+   "n": 160
+  },
+  {
+   "name": "VEG_Dune_South_GrassTuft_C",
+   "src": "AST_GrassTuft_C",
+   "n": 173
+  },
+  {
+   "name": "VEG_Dune_South_GrassTuft_D",
+   "src": "AST_GrassTuft_D",
+   "n": 178
+  },
+  {
+   "name": "VEG_Dune_South_BeachVine_A",
+   "src": "AST_BeachVine_A",
+   "n": 23
+  },
+  {
+   "name": "VEG_Dune_South_Wrack_A",
+   "src": "AST_Wrack_A",
+   "n": 112
+  },
+  {
+   "name": "VEG_Dune_South_Wrack_B",
+   "src": "AST_Wrack_B",
+   "n": 74
+  },
+  {
+   "name": "VEG_Dune_South_Driftwood_B",
+   "src": "AST_Driftwood_B",
+   "n": 2
+  },
+  {
+   "name": "VEG_Dune_South_Driftwood_A",
+   "src": "AST_Driftwood_A",
+   "n": 1
+  },
+  {
+   "name": "VEG_Dune_FarKey_SeaOats_C",
+   "src": "AST_SeaOats_C",
+   "n": 429
+  },
+  {
+   "name": "VEG_Dune_FarKey_SeaOats_A",
+   "src": "AST_SeaOats_A",
+   "n": 356
+  },
+  {
+   "name": "VEG_Dune_FarKey_SeaOats_B",
+   "src": "AST_SeaOats_B",
+   "n": 384
+  },
+  {
+   "name": "VEG_Dune_FarKey_GrassTuft_B",
+   "src": "AST_GrassTuft_B",
+   "n": 252
+  },
+  {
+   "name": "VEG_Dune_FarKey_GrassTuft_A",
+   "src": "AST_GrassTuft_A",
+   "n": 274
+  },
+  {
+   "name": "VEG_Dune_FarKey_GrassTuft_D",
+   "src": "AST_GrassTuft_D",
+   "n": 237
+  },
+  {
+   "name": "VEG_Dune_FarKey_GrassTuft_C",
+   "src": "AST_GrassTuft_C",
+   "n": 258
+  },
+  {
+   "name": "VEG_Dune_FarKey_BeachVine_A",
+   "src": "AST_BeachVine_A",
+   "n": 16
+  },
+  {
+   "name": "VEG_Dune_FarKey_Wrack_B",
+   "src": "AST_Wrack_B",
+   "n": 87
+  },
+  {
+   "name": "VEG_Dune_FarKey_Wrack_A",
+   "src": "AST_Wrack_A",
+   "n": 108
+  },
+  {
+   "name": "VEG_Dune_FarKey_Driftwood_A",
+   "src": "AST_Driftwood_A",
+   "n": 1
+  },
+  {
+   "name": "VEG_Dune_FarKey_Driftwood_B",
+   "src": "AST_Driftwood_B",
+   "n": 1
+  },
+  {
+   "name": "PROPS_Beach_Prop_ConchShell",
+   "src": "AST_Prop_ConchShell",
+   "n": 33
+  },
+  {
+   "name": "PROPS_Beach_Driftwood_A",
+   "src": "AST_Driftwood_A",
+   "n": 4
+  },
+  {
+   "name": "PROPS_Beach_Prop_Driftwood_Log",
+   "src": "AST_Prop_Driftwood_Log",
+   "n": 1
+  },
+  {
+   "name": "PROPS_Beach_Driftwood_B",
+   "src": "AST_Driftwood_B",
+   "n": 4
+  },
+  {
+   "name": "PROPS_Beach_Coconuts_Ground",
+   "src": "AST_Coconuts_Ground",
+   "n": 6
+  },
+  {
+   "name": "PROPS_Beach_Frond_Fallen",
+   "src": "AST_Frond_Fallen",
+   "n": 5
+  },
+  {
+   "name": "PROPS_Beach_RockScatter_A",
+   "src": "AST_RockScatter_A",
+   "n": 4
+  },
+  {
+   "name": "PROPS_Beach_RockScatter_B",
+   "src": "AST_RockScatter_B",
+   "n": 9
+  },
+  {
+   "name": "PROPS_Beach_RockScatter_C",
+   "src": "AST_RockScatter_C",
+   "n": 7
+  },
+  {
+   "name": "VEG_RoadGrass_GrassTuft_A",
+   "src": "AST_GrassTuft_A",
+   "n": 5401
+  },
+  {
+   "name": "VEG_RoadGrass_GrassTuft_D",
+   "src": "AST_GrassTuft_D",
+   "n": 5292
+  },
+  {
+   "name": "VEG_RoadGrass_GrassTuft_C",
+   "src": "AST_GrassTuft_C",
+   "n": 5365
+  },
+  {
+   "name": "VEG_RoadGrass_GrassTuft_B",
+   "src": "AST_GrassTuft_B",
+   "n": 5217
+  },
+  {
+   "name": "VEG_ToeShrubs_Buttonwood_A",
+   "src": "AST_Buttonwood_A",
+   "n": 37
+  },
+  {
+   "name": "VEG_ToeShrubs_SeaGrape_B",
+   "src": "AST_SeaGrape_B",
+   "n": 23
+  },
+  {
+   "name": "VEG_ToeShrubs_Buttonwood_B",
+   "src": "AST_Buttonwood_B",
+   "n": 38
+  },
+  {
+   "name": "VEG_ToeShrubs_SeaGrape_A",
+   "src": "AST_SeaGrape_A",
+   "n": 38
+  },
+  {
+   "name": "VEG_Carpet_HammockTree_C",
+   "src": "AST_HammockTree_C",
+   "n": 368
+  },
+  {
+   "name": "VEG_Carpet_HammockTree_B",
+   "src": "AST_HammockTree_B",
+   "n": 221
+  },
+  {
+   "name": "VEG_Carpet_Scrub_B",
+   "src": "AST_Scrub_B",
+   "n": 1375
+  },
+  {
+   "name": "VEG_Carpet_Scrub_C",
+   "src": "AST_Scrub_C",
+   "n": 3503
+  },
+  {
+   "name": "VEG_Carpet_Scrub_A",
+   "src": "AST_Scrub_A",
+   "n": 1378
+  },
+  {
+   "name": "VEG_Carpet_HammockTree_A",
+   "src": "AST_HammockTree_A",
+   "n": 211
+  },
+  {
+   "name": "VEG_Carpet_GroundCover_B",
+   "src": "AST_GroundCover_B",
+   "n": 2170
+  },
+  {
+   "name": "VEG_Carpet_GroundCover_C",
+   "src": "AST_GroundCover_C",
+   "n": 2243
+  },
+  {
+   "name": "VEG_Carpet_GroundCover_A",
+   "src": "AST_GroundCover_A",
+   "n": 1276
+  },
+  {
+   "name": "VEG_Carpet_GrassClump_A",
+   "src": "AST_GrassClump_A",
+   "n": 3351
+  },
+  {
+   "name": "VEG_Carpet_GrassClump_B",
+   "src": "AST_GrassClump_B",
+   "n": 3316
+  },
+  {
+   "name": "VEG_Inland_Home_GrassTuft_B",
+   "src": "AST_GrassTuft_B",
+   "n": 1686
+  },
+  {
+   "name": "VEG_Inland_Home_GrassTuft_A",
+   "src": "AST_GrassTuft_A",
+   "n": 1672
+  },
+  {
+   "name": "VEG_Inland_Home_GrassTuft_C",
+   "src": "AST_GrassTuft_C",
+   "n": 1604
+  },
+  {
+   "name": "VEG_Inland_Home_GrassTuft_D",
+   "src": "AST_GrassTuft_D",
+   "n": 1728
+  },
+  {
+   "name": "VEG_Inland_FarKey_GrassTuft_C",
+   "src": "AST_GrassTuft_C",
+   "n": 1542
+  },
+  {
+   "name": "VEG_Inland_FarKey_GrassTuft_B",
+   "src": "AST_GrassTuft_B",
+   "n": 1525
+  },
+  {
+   "name": "VEG_Inland_FarKey_GrassTuft_D",
+   "src": "AST_GrassTuft_D",
+   "n": 1578
+  },
+  {
+   "name": "VEG_Inland_FarKey_GrassTuft_A",
+   "src": "AST_GrassTuft_A",
+   "n": 1527
+  },
+  {
+   "name": "VEG_HubGround_GrassTuft_A",
+   "src": "AST_GrassTuft_A",
+   "n": 459
+  },
+  {
+   "name": "VEG_HubGround_GrassTuft_D",
+   "src": "AST_GrassTuft_D",
+   "n": 481
+  },
+  {
+   "name": "VEG_HubGround_GrassTuft_C",
+   "src": "AST_GrassTuft_C",
+   "n": 457
+  },
+  {
+   "name": "VEG_HubGround_GrassTuft_B",
+   "src": "AST_GrassTuft_B",
+   "n": 452
+  },
+  {
+   "name": "VEG_Palms_Palm_Coco_C",
+   "src": "AST_Palm_Coco_C",
+   "n": 25
+  },
+  {
+   "name": "VEG_Palms_Palm_Coco_D",
+   "src": "AST_Palm_Coco_D",
+   "n": 12
+  },
+  {
+   "name": "VEG_Palms_Palm_Coco_B",
+   "src": "AST_Palm_Coco_B",
+   "n": 11
+  },
+  {
+   "name": "VEG_Palms_Palm_Coco_A",
+   "src": "AST_Palm_Coco_A",
+   "n": 15
+  },
+  {
+   "name": "VEG_Palms_Palm_Young_A",
+   "src": "AST_Palm_Young_A",
+   "n": 3
+  },
+  {
+   "name": "VEG_Palms_Palm_Thatch_A",
+   "src": "AST_Palm_Thatch_A",
+   "n": 3
+  },
+  {
+   "name": "VEG_Palms_Palm_Young_B",
+   "src": "AST_Palm_Young_B",
+   "n": 2
+  },
+  {
+   "name": "VEG_Palms_Palm_Sabal_A",
+   "src": "AST_Palm_Sabal_A",
+   "n": 23
+  },
+  {
+   "name": "VEG_Palms_Palm_Sabal_B",
+   "src": "AST_Palm_Sabal_B",
+   "n": 25
+  },
+  {
+   "name": "VEG_Palms_Palm_Coco_E",
+   "src": "AST_Palm_Coco_E",
+   "n": 1
+  },
+  {
+   "name": "VEG_PalmLitter_Frond_Fallen",
+   "src": "AST_Frond_Fallen",
+   "n": 89
+  },
+  {
+   "name": "VEG_PalmLitter_Coconuts_Ground",
+   "src": "AST_Coconuts_Ground",
+   "n": 45
+  }
+ ]
+}

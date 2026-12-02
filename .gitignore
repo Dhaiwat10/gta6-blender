@@ -1,0 +1,18 @@
+# Only the folders listed here are tracked. The Blender files, textures and
+# master videos are too large for git and are attached to the release instead;
+# intermediate renders (about 23 GB) are not published.
+/*
+!/.gitignore
+!/README.md
+!/SCENE_SPEC.md
+!/scripts/
+!/reports/
+!/gallery/
+!/video/
+!/media/
+
+__pycache__/
+*.pyc
+.DS_Store
+/gallery/files.json
+/gallery/.build_cache.json

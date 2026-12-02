@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>
+<title>Little Heron Key</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#0a1013;--surface:#121a1e;--surface-2:#182227;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
+  --text:#ece6da;--muted:#9aa7a6;--accent:#46d3c7;--coral:#ff8f63;--on-image:#f4efe6;
+  --scrim:rgba(6,10,12,.82);--scrim-0:rgba(6,10,12,0);--chip:rgba(10,16,19,.74);--backdrop:rgba(5,8,10,.94);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --max:1180px;--fade:150ms;
+  background:var(--ink);
+}
+html,body{margin:0;background:var(--ink)}
+.lhk{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+.lhk *,.lhk *::before,.lhk *::after{box-sizing:border-box}
+.lhk img{display:block;max-width:100%;height:auto}
+.lhk a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lhk a:hover{color:var(--text)}
+.lhk :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.lhk button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* hero */
+.hero{position:relative;background:var(--ink)}
+.hero-media{position:relative;width:100%;aspect-ratio:16/9;max-height:90svh;overflow:hidden;background:var(--surface)}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-text{padding-top:22px;padding-bottom:8px}
+.hero h1{font-family:var(--display);font-weight:400;font-optical-sizing:auto;font-size:clamp(2.5rem,8vw,6.2rem);
+  line-height:.98;letter-spacing:-.02em;margin:0}
+.hero .sub{font-size:clamp(1rem,1.6vw,1.2rem);margin:.6em 0 0;max-width:40ch;color:var(--text)}
+.strip{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px}
+.strip li{display:flex;align-items:center;gap:9px}
+.strip li::before{content:"";width:5px;height:5px;background:var(--accent)}
+@media (min-width:760px){
+  .hero-text{position:absolute;left:0;right:0;bottom:0;padding-top:120px;padding-bottom:44px;
+    background:linear-gradient(to top,var(--scrim),var(--scrim-0))}
+  .hero-text .inner{color:var(--on-image)}
+  .hero .sub{color:var(--on-image)}
+}
+
+/* sections */
+section.block{padding:88px 0 0}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.6;max-width:44em;margin:0;padding-top:56px}
+.lead p{margin:0 0 1em}
+.lead .honest{color:var(--muted);font-size:.84em}
+.head{border-top:1px solid var(--line);padding-top:20px;margin-bottom:28px}
+.kicker{color:var(--accent);margin:0 0 10px}
+.head h2{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.05;
+  letter-spacing:-.015em;margin:0}
+.head p{color:var(--muted);max-width:40em;margin:12px 0 0}
+.standin{color:var(--muted);margin:14px 0 0;text-transform:none;letter-spacing:.02em;display:flex;gap:10px;align-items:baseline}
+.standin::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--coral);transform:translateY(-1px)}
+
+/* stepper */
+.stage{position:relative;aspect-ratio:16/9;background:var(--surface);overflow:hidden}
+.stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--fade) linear}
+.stage-img.on{opacity:1}
+.stage-count{position:absolute;left:12px;top:12px;background:var(--chip);color:var(--on-image);padding:4px 8px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 16px}
+.seg button{background:none;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--muted);font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--text)}
+.stage-nav{display:flex;gap:8px;margin-top:14px;align-items:stretch}
+.navbtn{flex:0 0 44px;min-height:44px;background:var(--surface);border:1px solid var(--line);cursor:pointer;
+  display:grid;place-items:center;font-size:1.15rem;line-height:1}
+.navbtn:disabled{opacity:.35;cursor:default}
+.steps{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  overscroll-behavior-x:contain}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:1 0 96px;scroll-snap-align:start;background:none;border:0;border-top:2px solid var(--line);
+  padding:9px 8px 6px;text-align:left;cursor:pointer;color:var(--muted)}
+.step .n{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em}
+.step .t{display:block;font-size:.86rem;line-height:1.25;white-space:nowrap}
+.step:hover{color:var(--text)}
+.step[aria-current="step"]{border-top-color:var(--accent);color:var(--text)}
+.step[aria-current="step"] .n{color:var(--accent)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px;margin-top:26px;min-height:13.5em}
+.cap h3{font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.1;margin:0}
+.cap .key{color:var(--muted);margin:10px 0 0}
+.cap p.body{margin:0}
+.cap .note{color:var(--accent);margin:14px 0 0;text-transform:none;letter-spacing:.01em;font-size:.8rem}
+@media (min-width:900px){.cap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:11em}}
+
+/* bands */
+.band{margin-top:64px}
+
+.band-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px}
+.band-head h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);margin:0;line-height:1.1}
+.band-head p{margin:0;color:var(--muted);flex:1 1 22em;max-width:46em}
+.band-head .mono{color:var(--accent)}
+.band.dusk .band-head .mono{color:var(--coral)}
+.shot{appearance:none;-webkit-appearance:none;display:block;width:100%;background:none;border:0;padding:0;margin:0;
+  text-align:left;cursor:zoom-in;color:inherit}
+.shot .frame{aspect-ratio:16/9;background:var(--surface);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
+.shot:hover img{opacity:.88}
+.shot .t{display:block;margin-top:10px;font-size:.98rem;line-height:1.3}
+.shot .l{display:block;color:var(--muted);font-size:.92rem;line-height:1.45;margin-top:2px}
+.shot .c{display:block;color:var(--muted);margin-top:6px;font-size:.68rem;overflow-wrap:anywhere}
+.shot.leadshot .t{font-family:var(--display);font-size:clamp(1.15rem,2vw,1.45rem);margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;margin-top:30px}
+.grid .l{display:none}
+@media (min-width:640px){.grid .l{display:block}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px}}
+
+/* lightbox */
+dialog.lb{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--backdrop);color:var(--text)}
+dialog.lb::backdrop{background:var(--backdrop)}
+.lb-in{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:max(12px, env(safe-area-inset-top, 0px))
+  max(16px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.lb-fig{margin:0;min-height:0;display:grid;place-items:center}
+.lb-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-top:12px;
+  max-width:var(--max);width:100%;margin:0 auto}
+.lb-cap{min-width:0;flex:1 1 18em}
+.lb-cap .t{font-family:var(--display);font-size:1.25rem;line-height:1.2}
+.lb-cap .l{color:var(--muted);font-size:.92rem}
+.lb-cap .c{color:var(--accent);margin-top:4px;overflow-wrap:anywhere}
+.lb-btns{display:flex;gap:8px}
+.lb-btns button{min-width:44px;min-height:44px;background:var(--surface);border:1px solid var(--line);cursor:pointer;padding:0 14px}
+
+/* compare */
+.cmp-wrap .seg{margin-bottom:16px}
+.cmp{position:relative;aspect-ratio:16/9;background:var(--surface);overflow:hidden;touch-action:pan-y;cursor:ew-resize;
+  user-select:none;-webkit-user-select:none;--pos:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--on-image);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;
+  background:var(--chip);border:2px solid var(--on-image);display:grid;place-items:center;color:var(--on-image);
+  font-size:.9rem;letter-spacing:.1em}
+.cmp:has(input:focus-visible) .knob,.cmp.kb .knob{outline:2px solid var(--accent);outline-offset:3px}
+.cmp .tag{position:absolute;top:12px;background:var(--chip);color:var(--on-image);padding:4px 8px;pointer-events:none}
+.cmp .tag.l{left:12px}.cmp .tag.r{right:12px}
+.cmp-cap{margin-top:12px;color:var(--muted)}
+
+/* build */
+.build{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+@media (min-width:900px){.build{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px}}
+.pipe{list-style:none;margin:0;padding:0;counter-reset:p}
+.pipe li{counter-increment:p;display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:16px 0;border-top:1px solid var(--line)}
+.pipe li::before{content:counter(p,decimal-leading-zero);font-family:var(--mono);font-size:.78rem;color:var(--accent);padding-top:.25em}
+.pipe b{font-weight:600;display:block}
+.pipe span{color:var(--muted)}
+.figs{width:100%;border-collapse:collapse;font-size:.92rem}
+.figs caption{text-align:left;color:var(--muted);padding-bottom:10px}
+.figs th,.figs td{border-top:1px solid var(--line);padding:10px 0;vertical-align:top;text-align:left}
+.figs th{font-weight:400;color:var(--muted);padding-right:16px;width:46%}
+.figs td{font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
+
+/* honest */
+.lists{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media (min-width:900px){.lists{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}}
+.lists h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 6px}
+.lists ul{list-style:none;margin:0;padding:0}
+.lists li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--line)}
+.lists li::before{content:"";position:absolute;left:0;top:1.25em;width:8px;height:8px;background:var(--accent)}
+.lists .short li::before{background:var(--coral)}
+
+/* map */
+.map{position:relative;margin:0;background:var(--surface)}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--chip);
+  border:1.5px solid var(--on-image);color:var(--on-image);font-family:var(--mono);font-size:.66rem;display:grid;place-items:center}
+@media (max-width:520px){.pin{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:.58rem}}
+.legend{list-style:none;margin:22px 0 0;padding:0;columns:2 250px;column-gap:40px}
+.legend li{break-inside:avoid;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:6px 0;border-top:1px solid var(--line);font-size:.95rem}
+.legend .n{font-family:var(--mono);font-size:.74rem;color:var(--accent);padding-top:.2em}
+.map-note{color:var(--muted);margin-top:14px}
+
+/* footer */
+.foot{margin-top:96px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.foot .status{margin-top:16px}
+
+@media (max-width:640px){
+  .lhk{font-size:16px}
+  section.block{padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lhk *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* film */
+.film{margin:0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--surface);object-fit:contain}
+.film figcaption{color:var(--muted);margin-top:12px;text-transform:none;letter-spacing:.02em}
+.film-note{color:var(--muted);font-size:.92rem;max-width:46em;margin:14px 0 0}
+.acts{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:28px}
+@media (min-width:760px){.acts{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+.act h3{color:var(--accent);margin:0 0 6px;font-weight:500}
+.act:last-child h3{color:var(--coral)}
+.act ol{list-style:none;margin:0;padding:0}
+.act li{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:7px 0;border-top:1px solid var(--line);font-size:.92rem;line-height:1.4}
+.act .n{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding-top:.15em}
+
+</style>
+<div class="lhk">
+<header class="hero">
+<div class="hero-media"><img src="img/final/CAM_A_Aerial_day-1280.jpg" srcset="img/final/CAM_A_Aerial_day-640.jpg 640w, img/final/CAM_A_Aerial_day-1280.jpg 1280w, img/final/CAM_A_Aerial_day.jpg 2560w" sizes="100vw" width="1280" height="720" alt="Aerial view of two low wooded keys joined by a long highway bridge, with a pier, turquoise flats and mangrove islets, in midday sun" decoding="async" fetchpriority="high"></div>
+<div class="hero-text"><div class="wrap inner">
+<h1>Little Heron Key</h1>
+<p class="sub">An invented corner of the Florida Keys, built entirely by script and path-traced one stage at a time.</p>
+<ul class="strip mono"><li>Blender 5.3 · Cycles</li><li>2560 × 1440</li><li>3 times of day</li></ul>
+</div></div></header>
+<main>
+<div class="wrap"><div class="lead">
+<p>Little Heron Key is a place that does not exist: two low keys joined by a highway bridge, a bait shop with a pier, pastel stilt houses, mangroves, seagrass flats and boats, every piece of it generated or placed by scripts in Blender 5.3 and rendered with Cycles. It was made as a study of how a modern open-world game frame is put together, built up in the order of stages described in <a href="https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far" rel="noopener noreferrer">the rendering breakdown this study follows</a>.</p>
+<p class="honest">To be clear about what it is not: this is offline path tracing, taking seconds to minutes per frame on an Apple M4 Pro laptop, not a real-time engine. It reproduces the look and the order of construction, not the performance.</p>
+</div></div>
+<section class="block" aria-labelledby="h-film"><div class="wrap">
+<div class="head"><p class="kicker mono">The film</p><h2 id="h-film">One minute on the key</h2><p>Eleven shots in three acts over one connected place, from midday to dark. Every move runs at constant speed through the cuts; the acts meet in short dissolves.</p></div>
+<figure class="film"><video controls muted playsinline preload="metadata" width="1920" height="1080" poster="img/video/flythrough_poster.jpg" aria-label="Little Heron Key, a 60-second film in three acts"><source src="video/flythrough.mp4" type="video/mp4"></video><figcaption class="mono">60 s · 1920 × 1080 · 24 fps · silent · path-traced frame by frame with the same film treatment as the stills</figcaption></figure>
+<p class="film-note">Rendered remotely, not on the laptop: 1,464 frames at 1920 × 1080 and 128 samples on two rented RTX 4090 cards, about 8 to 10 seconds per frame per card; about 2 hours for the main film and just under 6 hours of rental in all, with the build-up film&#x27;s extra frames and the tests, US$ 5.72 in rental.</p>
+<div class="acts">
+<div class="act"><h3 class="mono">Day</h3><ol>
+<li><span class="n">01</span><span>A glide over the shallows up to the shop and the bridge</span></li>
+<li><span class="n">02</span><span>Under the bridge</span></li>
+<li><span class="n">03</span><span>Along the highway</span></li>
+<li><span class="n">04</span><span>The beach</span></li>
+<li><span class="n">05</span><span>An aerial coming in</span></li>
+</ol></div>
+<div class="act"><h3 class="mono">Golden hour</h3><ol>
+<li><span class="n">06</span><span>From the pier end into the sun</span></li>
+<li><span class="n">07</span><span>The pink stilt house from the water</span></li>
+<li><span class="n">08</span><span>The dock, front-lit from the air</span></li>
+</ol></div>
+<div class="act"><h3 class="mono">Dusk</h3><ol>
+<li><span class="n">09</span><span>The shop from the water</span></li>
+<li><span class="n">10</span><span>The lit porch</span></li>
+<li><span class="n">11</span><span>A rising pull-back that fades to black</span></li>
+</ol></div>
+</div>
+</div></section>
+<section class="block" aria-labelledby="h-buildup"><div class="wrap">
+<div class="head"><p class="kicker mono">The making-of film</p><h2 id="h-buildup">Built from the ground up</h2><p>The same eleven shots and camera moves as the film above. Each scene starts as bare land that rises from flat, the geometry goes up piece by piece in grey, and then the picture is built in eight labelled stages: geometry, base colour, direct light and shadows, bounce light, reflections, water, sky and haze, final film.</p></div>
+<figure class="film"><video controls muted playsinline preload="metadata" width="1920" height="1080" poster="img/video/buildup_poster.jpg" aria-label="Built from the ground up: the scenes assembled stage by stage"><source src="video/buildup.mp4" type="video/mp4"></video><figcaption class="mono">Eight stages: geometry · base colour · direct light and shadows · bounce light · reflections · water · sky and haze · final film</figcaption></figure>
+<p class="film-note">The stages are the renderer's own light passes of the same frames, added up one after another. The construction order is an animation made for this film, not a record of how the scene was actually modelled.</p>
+</div></section>
+<section class="block" aria-labelledby="h-stages"><div class="wrap" id="stepper">
+<div class="head"><p class="kicker mono">The breakdown</p><h2 id="h-stages">One frame, eight stages</h2><p>The same frame, rebuilt from its render passes in the order a game frame is assembled. Step through with the numbers, the arrows or the arrow keys.</p>
+</div>
+<div class="seg" role="group" aria-label="Breakdown frame"><button type="button" data-set="0" aria-pressed="true">Beach, day</button><button type="button" data-set="1" aria-pressed="false">Under the bridge</button><button type="button" data-set="2" aria-pressed="false">Shop at dusk</button></div>
+<figure class="stage" style="margin:0">
+<img class="stage-img on" src="img/breakdown/CAM_F_Beach_day/01_geometry.jpg" width="1600" height="900" alt="Beach, day, stage 01: Geometry" loading="lazy" decoding="async">
+<img class="stage-img" src="img/breakdown/CAM_F_Beach_day/02_gbuffer_albedo.jpg" width="1600" height="900" alt="Beach, day, stage 02: Surface colour, no light" loading="lazy" decoding="async" aria-hidden="true">
+<span class="stage-count mono" data-count>Stage 01 / 08</span>
+</figure>
+<div class="stage-nav">
+<button type="button" class="navbtn" data-prev aria-label="Previous stage">&#8592;</button>
+<div class="steps" role="group" aria-label="Stages">
+<button type="button" class="step" data-stage="0" aria-current="step" title="01_geometry"><span class="n">01</span><span class="t">Geometry</span></button>
+<button type="button" class="step" data-stage="1" title="02_gbuffer_albedo"><span class="n">02</span><span class="t">Albedo</span></button>
+<button type="button" class="step" data-stage="2" title="03_direct_light_shadows"><span class="n">03</span><span class="t">Direct light</span></button>
+<button type="button" class="step" data-stage="3" title="04_plus_diffuse_bounce"><span class="n">04</span><span class="t">Diffuse bounce</span></button>
+<button type="button" class="step" data-stage="4" title="05_plus_reflections"><span class="n">05</span><span class="t">Reflections</span></button>
+<button type="button" class="step" data-stage="5" title="06_plus_water"><span class="n">06</span><span class="t">Water</span></button>
+<button type="button" class="step" data-stage="6" title="07_plus_sky_fog"><span class="n">07</span><span class="t">Sky and haze</span></button>
+<button type="button" class="step" data-stage="7" title="08_final_film"><span class="n">08</span><span class="t">Film and final</span></button>
+</div>
+<button type="button" class="navbtn" data-next aria-label="Next stage">&#8594;</button>
+</div>
+<div class="cap" aria-live="polite">
+<div><h3 data-cap-title>Geometry</h3><p class="key mono" data-cap-key>01_geometry</p></div>
+<div><p class="body" data-cap-body>What the ray tracer intersects, shaded as plain clay with ambient occlusion. Terrain and seabed are one crack-free mesh of 2.07 million triangles generated from a single height function, densest (0.31 m edges) around the camera area and coarse out to the far keys; the water is a separate 1.23-million-triangle mesh with its waves displaced into the geometry.</p><p class="note mono" data-cap-note>Matches the article&#x27;s first stage: scene geometry and level of detail.</p></div>
+</div>
+</div></section>
+<section class="block" aria-labelledby="h-times"><div class="wrap">
+<div class="head"><p class="kicker mono">The gallery</p><h2 id="h-times">Three times of day</h2><p>The same scene under three sun positions, each with its own sky, exposure and grade. Select any frame to see it full size.</p>
+</div>
+<div class="band day">
+<div class="band-head"><span class="mono">7 frames</span><h3>Day</h3><p>A photographed sky dome with its sun painted out, lit by a calibrated sun lamp: hard light, short shadows, the water at its clearest.</p></div>
+<button type="button" class="shot leadshot" data-shot="0" aria-label="Open full size: From the old viaduct, day"><span class="frame" style="display:block"><img src="img/final/CAM_J_Viaduct_day-1280.jpg" srcset="img/final/CAM_J_Viaduct_day-640.jpg 640w, img/final/CAM_J_Viaduct_day-1280.jpg 1280w, img/final/CAM_J_Viaduct_day.jpg 2560w" sizes="(min-width: 1212px) 1180px, 100vw" width="1280" height="720" alt="View over a weathered rail and palm fronds down to a wooden pier with boats on clear turquoise water and mangrove islets beyond, in midday sun" decoding="async" loading="lazy"></span><span class="t">From the old viaduct</span><span class="l">Over the rail of the old railway bridge, down to the shop roof and the pier.</span><span class="c mono">CAM_J_Viaduct</span></button>
+<div class="grid">
+<button type="button" class="shot" data-shot="1" aria-label="Open full size: The two keys from the air, day"><span class="frame" style="display:block"><img src="img/final/CAM_A_Aerial_day-1280.jpg" srcset="img/final/CAM_A_Aerial_day-640.jpg 640w, img/final/CAM_A_Aerial_day-1280.jpg 1280w, img/final/CAM_A_Aerial_day.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Aerial view of two low wooded keys joined by a long highway bridge, with a pier, turquoise flats and mangrove islets, in midday sun" decoding="async" loading="lazy"></span><span class="t">The two keys from the air</span><span class="l">Shop, pier and both bridges recede over the seagrass flats toward the far key.</span><span class="c mono">CAM_A_Aerial</span></button>
+<button type="button" class="shot" data-shot="2" aria-label="Open full size: The beach and the flats, day"><span class="frame" style="display:block"><img src="img/final/CAM_F_Beach_day-1280.jpg" srcset="img/final/CAM_F_Beach_day-640.jpg 640w, img/final/CAM_F_Beach_day-1280.jpg 1280w, img/final/CAM_F_Beach_day.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Low view across a pale beach and shallow turquoise water toward a sandbar, palms and a distant bridge, in midday sun" decoding="async" loading="lazy"></span><span class="t">The beach and the flats</span><span class="l">Low over wet sand on the ocean side, toward the sandbar and the bridge.</span><span class="c mono">CAM_F_Beach</span></button>
+<button type="button" class="shot" data-shot="3" aria-label="Open full size: The overseas highway, day"><span class="frame" style="display:block"><img src="img/final/CAM_D_Road_day-1280.jpg" srcset="img/final/CAM_D_Road_day-640.jpg 640w, img/final/CAM_D_Road_day-1280.jpg 1280w, img/final/CAM_D_Road_day.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Two-lane highway running along the key toward the bridge, lined with utility poles, scrub and stilt houses, in midday sun" decoding="async" loading="lazy"></span><span class="t">The overseas highway</span><span class="l">A driver&#x27;s-eye view along the two-lane road, past utility poles and stilt houses.</span><span class="c mono">CAM_D_Road</span></button>
+<button type="button" class="shot" data-shot="4" aria-label="Open full size: Under the bridge, day"><span class="frame" style="display:block"><img src="img/final/CAM_E_UnderBridge_day-1280.jpg" srcset="img/final/CAM_E_UnderBridge_day-640.jpg 640w, img/final/CAM_E_UnderBridge_day-1280.jpg 1280w, img/final/CAM_E_UnderBridge_day.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Low view under a concrete highway bridge, piers receding over clear turquoise water beside an old arched viaduct, in midday sun" decoding="async" loading="lazy"></span><span class="t">Under the bridge</span><span class="l">Piers recede over clear channel water; the deck&#x27;s underside is lit by bounce light.</span><span class="c mono">CAM_E_UnderBridge</span></button>
+<button type="button" class="shot" data-shot="5" aria-label="Open full size: Drone over the pier, day"><span class="frame" style="display:block"><img src="img/final/CAM_K_DockDrone_day-1280.jpg" srcset="img/final/CAM_K_DockDrone_day-640.jpg 640w, img/final/CAM_K_DockDrone_day-1280.jpg 1280w, img/final/CAM_K_DockDrone_day.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Elevated view of a wooden dock with finger piers and boats in a dredged basin on pale flats, in midday sun" decoding="async" loading="lazy"></span><span class="t">Drone over the pier</span><span class="l">The dock, its finger piers and the boat basin from above.</span><span class="c mono">CAM_K_DockDrone</span></button>
+<button type="button" class="shot" data-shot="6" aria-label="Open full size: Straight down, day"><span class="frame" style="display:block"><img src="img/final/CAM_H_Top_day-1280.jpg" srcset="img/final/CAM_H_Top_day-640.jpg 640w, img/final/CAM_H_Top_day-1280.jpg 1280w, img/final/CAM_H_Top_day.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Top-down view of turquoise flats with dark seagrass patches, a pier and a bridge crossing a deep blue channel, in midday sun" decoding="async" loading="lazy"></span><span class="t">Straight down</span><span class="l">The seagrass flats, the pier and the bridge from directly above.</span><span class="c mono">CAM_H_Top</span></button>
+</div></div>
+<div class="band golden">
+<div class="band-head"><span class="mono">8 frames</span><h3>Golden hour</h3><p>A painted sky with a 0.62° sun disc and three layers of cirrus, and a warm sun lamp 7° above the bay: long shadows and a glitter path on the water.</p></div>
+<button type="button" class="shot leadshot" data-shot="7" aria-label="Open full size: Into the sun, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_C_Sunset_golden-1280.jpg" srcset="img/final/CAM_C_Sunset_golden-640.jpg 640w, img/final/CAM_C_Sunset_golden-1280.jpg 1280w, img/final/CAM_C_Sunset_golden.jpg 2560w" sizes="(min-width: 1212px) 1180px, 100vw" width="1280" height="720" alt="Weathered pier decking with coolers and posts, looking toward a low sun over calm water and a mangrove shore, at golden hour" decoding="async" loading="lazy"></span><span class="t">Into the sun</span><span class="l">From the end of the pier, looking west along the glitter path over the bay.</span><span class="c mono">CAM_C_Sunset</span></button>
+<div class="grid">
+<button type="button" class="shot" data-shot="8" aria-label="Open full size: The beach and the flats, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_F_Beach_golden-1280.jpg" srcset="img/final/CAM_F_Beach_golden-640.jpg 640w, img/final/CAM_F_Beach_golden-1280.jpg 1280w, img/final/CAM_F_Beach_golden.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Low view across a pale beach and shallow turquoise water toward a sandbar, palms and a distant bridge, at golden hour" decoding="async" loading="lazy"></span><span class="t">The beach and the flats</span><span class="l">Low over wet sand on the ocean side, toward the sandbar and the bridge.</span><span class="c mono">CAM_F_Beach</span></button>
+<button type="button" class="shot" data-shot="9" aria-label="Open full size: The pink stilt house, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_I_Houses_golden-1280.jpg" srcset="img/final/CAM_I_Houses_golden-640.jpg 640w, img/final/CAM_I_Houses_golden-1280.jpg 1280w, img/final/CAM_I_Houses_golden.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="A pink wooden house raised on piles behind a shallow shore, seen from the water, at golden hour" decoding="async" loading="lazy"></span><span class="t">The pink stilt house</span><span class="l">A 62 mm view from the water of the pink house raised on its piles.</span><span class="c mono">CAM_I_Houses</span></button>
+<button type="button" class="shot" data-shot="10" aria-label="Open full size: The two keys from the air, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_A_Aerial_golden-1280.jpg" srcset="img/final/CAM_A_Aerial_golden-640.jpg 640w, img/final/CAM_A_Aerial_golden-1280.jpg 1280w, img/final/CAM_A_Aerial_golden.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Aerial view of two low wooded keys joined by a long highway bridge, with a pier, turquoise flats and mangrove islets, at golden hour" decoding="async" loading="lazy"></span><span class="t">The two keys from the air</span><span class="l">Shop, pier and both bridges recede over the seagrass flats toward the far key.</span><span class="c mono">CAM_A_Aerial</span></button>
+<button type="button" class="shot" data-shot="11" aria-label="Open full size: The overseas highway, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_D_Road_golden-1280.jpg" srcset="img/final/CAM_D_Road_golden-640.jpg 640w, img/final/CAM_D_Road_golden-1280.jpg 1280w, img/final/CAM_D_Road_golden.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Two-lane highway running along the key toward the bridge, lined with utility poles, scrub and stilt houses, at golden hour" decoding="async" loading="lazy"></span><span class="t">The overseas highway</span><span class="l">A driver&#x27;s-eye view along the two-lane road, past utility poles and stilt houses.</span><span class="c mono">CAM_D_Road</span></button>
+<button type="button" class="shot" data-shot="12" aria-label="Open full size: Drone over the pier, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_K_DockDrone_golden-1280.jpg" srcset="img/final/CAM_K_DockDrone_golden-640.jpg 640w, img/final/CAM_K_DockDrone_golden-1280.jpg 1280w, img/final/CAM_K_DockDrone_golden.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Elevated view of a wooden dock with finger piers and boats in a dredged basin on pale flats, at golden hour" decoding="async" loading="lazy"></span><span class="t">Drone over the pier</span><span class="l">The dock, its finger piers and the boat basin from above.</span><span class="c mono">CAM_K_DockDrone</span></button>
+<button type="button" class="shot" data-shot="13" aria-label="Open full size: Under the bridge, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_E_UnderBridge_golden-1280.jpg" srcset="img/final/CAM_E_UnderBridge_golden-640.jpg 640w, img/final/CAM_E_UnderBridge_golden-1280.jpg 1280w, img/final/CAM_E_UnderBridge_golden.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Low view under a concrete highway bridge, piers receding over clear turquoise water beside an old arched viaduct, at golden hour" decoding="async" loading="lazy"></span><span class="t">Under the bridge</span><span class="l">Piers recede over clear channel water; the deck&#x27;s underside is lit by bounce light.</span><span class="c mono">CAM_E_UnderBridge</span></button>
+<button type="button" class="shot" data-shot="14" aria-label="Open full size: From the old viaduct, golden hour"><span class="frame" style="display:block"><img src="img/final/CAM_J_Viaduct_golden-1280.jpg" srcset="img/final/CAM_J_Viaduct_golden-640.jpg 640w, img/final/CAM_J_Viaduct_golden-1280.jpg 1280w, img/final/CAM_J_Viaduct_golden.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="View over a weathered rail and palm fronds down to a wooden pier with boats on clear turquoise water and mangrove islets beyond, at golden hour" decoding="async" loading="lazy"></span><span class="t">From the old viaduct</span><span class="l">Over the rail of the old railway bridge, down to the shop roof and the pier.</span><span class="c mono">CAM_J_Viaduct</span></button>
+</div></div>
+<div class="band dusk">
+<div class="band-head"><span class="mono">5 frames</span><h3>Dusk</h3><p>A painted twilight and no sun lamp: the afterglow in the west, the earth&#x27;s shadow and the pink Belt of Venus opposite, and every practical light on.</p></div>
+<button type="button" class="shot leadshot" data-shot="15" aria-label="Open full size: The bait shop at dusk, dusk"><span class="frame" style="display:block"><img src="img/final/CAM_G_ShopDusk_dusk-1280.jpg" srcset="img/final/CAM_G_ShopDusk_dusk-640.jpg 640w, img/final/CAM_G_ShopDusk_dusk-1280.jpg 1280w, img/final/CAM_G_ShopDusk_dusk.jpg 2560w" sizes="(min-width: 1212px) 1180px, 100vw" width="1280" height="720" alt="A clapboard bait shop on a pier at blue hour, neon signs and string lights glowing on the porch, at dusk" decoding="async" loading="lazy"></span><span class="t">The bait shop at dusk</span><span class="l">The porch from the pier, with the neon signs and festoon bulbs on.</span><span class="c mono">CAM_G_ShopDusk</span></button>
+<div class="grid">
+<button type="button" class="shot" data-shot="16" aria-label="Open full size: The shop from the water, dusk"><span class="frame" style="display:block"><img src="img/final/CAM_L_ShopWater_dusk-1280.jpg" srcset="img/final/CAM_L_ShopWater_dusk-640.jpg 640w, img/final/CAM_L_ShopWater_dusk-1280.jpg 1280w, img/final/CAM_L_ShopWater_dusk.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="The bait shop at dusk seen from just above the water, its porch lights reflected in the basin, at dusk" decoding="async" loading="lazy"></span><span class="t">The shop from the water</span><span class="l">Half a metre above the basin at dusk, looking back at the lit porch.</span><span class="c mono">CAM_L_ShopWater</span></button>
+<button type="button" class="shot" data-shot="17" aria-label="Open full size: Into the afterglow, dusk"><span class="frame" style="display:block"><img src="img/final/CAM_C_Sunset_dusk-1280.jpg" srcset="img/final/CAM_C_Sunset_dusk-640.jpg 640w, img/final/CAM_C_Sunset_dusk-1280.jpg 1280w, img/final/CAM_C_Sunset_dusk.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="View from the end of a pier at dusk toward an orange afterglow over calm water, with mangrove islets in dark silhouette, at dusk" decoding="async" loading="lazy"></span><span class="t">Into the afterglow</span><span class="l">From the end of the pier into the afterglow, the mangrove islets in silhouette.</span><span class="c mono">CAM_C_Sunset</span></button>
+<button type="button" class="shot" data-shot="18" aria-label="Open full size: The two keys from the air, dusk"><span class="frame" style="display:block"><img src="img/final/CAM_A_Aerial_dusk-1280.jpg" srcset="img/final/CAM_A_Aerial_dusk-640.jpg 640w, img/final/CAM_A_Aerial_dusk-1280.jpg 1280w, img/final/CAM_A_Aerial_dusk.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Aerial view of two low wooded keys joined by a long highway bridge, with a pier, turquoise flats and mangrove islets, at dusk" decoding="async" loading="lazy"></span><span class="t">The two keys from the air</span><span class="l">Shop, pier and both bridges recede over the seagrass flats toward the far key.</span><span class="c mono">CAM_A_Aerial</span></button>
+<button type="button" class="shot" data-shot="19" aria-label="Open full size: Drone over the pier, dusk"><span class="frame" style="display:block"><img src="img/final/CAM_K_DockDrone_dusk-1280.jpg" srcset="img/final/CAM_K_DockDrone_dusk-640.jpg 640w, img/final/CAM_K_DockDrone_dusk-1280.jpg 1280w, img/final/CAM_K_DockDrone_dusk.jpg 2560w" sizes="(min-width: 900px) 380px, 50vw" width="1280" height="720" alt="Elevated view of a wooden dock with finger piers and boats in a dredged basin on pale flats, at dusk" decoding="async" loading="lazy"></span><span class="t">Drone over the pier</span><span class="l">The dock, its finger piers and the boat basin from above.</span><span class="c mono">CAM_K_DockDrone</span></button>
+</div></div>
+</div></section>
+<section class="block" aria-labelledby="h-cmp"><div class="wrap cmp-wrap" id="compare">
+<div class="head"><p class="kicker mono">The film pass</p><h2 id="h-cmp">Before and after the film pass</h2><p>Left of the line is the raw render through the plain tone map; right is the finished frame after exposure trim, bloom, halation, vignette, grade and grain.</p></div>
+<div class="seg" role="group" aria-label="Comparison frame"><button type="button" data-cmp="0" aria-pressed="true">The bait shop at dusk</button><button type="button" data-cmp="1" aria-pressed="false">Into the sun</button><button type="button" data-cmp="2" aria-pressed="false">The beach and the flats</button></div>
+<div class="cmp">
+<img class="after" src="img/compare/final_CAM_G_ShopDusk_dusk_after.jpg" width="1600" height="900" alt="The bait shop at dusk, dusk, finished frame" loading="lazy" decoding="async">
+<img class="before" src="img/compare/final_CAM_G_ShopDusk_dusk_before.jpg" width="1600" height="900" alt="The bait shop at dusk, dusk, ungraded render" loading="lazy" decoding="async">
+<span class="tag l mono">Ungraded</span><span class="tag r mono">Finished</span>
+<span class="handle"><span class="knob" aria-hidden="true">&#8249;&#8250;</span></span>
+<input type="range" min="0" max="100" step="1" value="50" aria-label="Comparison divider: share of the frame shown ungraded">
+</div>
+<p class="cmp-cap mono" data-cmp-cap>CAM_G_ShopDusk · dusk · drag, or use the arrow keys</p>
+</div></section>
+<section class="block" aria-labelledby="h-build"><div class="wrap">
+<div class="head"><p class="kicker mono">The pipeline</p><h2 id="h-build">How it was built</h2></div>
+<div class="build"><ol class="pipe">
+<li><div><b>One written spec</b><span>The layout in metres, the road profile, sun presets, cameras and naming rules live in a single scene description that every script follows.</span></div></li>
+<li><div><b>One script per asset</b><span>The shop, dock, stilt houses, boats, palms, vegetation, both bridges, roadside furniture and materials are each built by their own script into their own library file, and can be rebuilt from nothing.</span></div></li>
+<li><div><b>Terrain and water from one function</b><span>A height function in plain numpy defines the keys, flats, channels and beach. The terrain mesh, the closed water mesh and the land-cover masks used for shading all come from it.</span></div></li>
+<li><div><b>Scatter</b><span>Mangrove belts, palms, scrub, ground cover and beach litter are placed by those masks and instanced, so tens of thousands of plants cost little memory.</span></div></li>
+<li><div><b>Assembly</b><span>An assembly script appends every library, dresses props, boats, lights and cameras, sets the time of day, and audits the result for floating or buried objects.</span></div></li>
+<li><div><b>Render</b><span>Cycles path-traces each camera on the laptop GPU into a multilayer EXR that keeps every light pass separate.</span></div></li>
+<li><div><b>Film pass</b><span>A headless compositor reads the EXR, applies the film treatment and tone map, and writes the finished frame, the ungraded before and the stage breakdown.</span></div></li>
+</ol><table class="figs"><caption class="mono">Figures from the build reports</caption><tbody>
+<tr><th scope="row">Objects in the assembled scene</th><td>2,104</td></tr>
+<tr><th scope="row">Mesh instances</th><td>69,985, plus 67,416 scatter points</td></tr>
+<tr><th scope="row">Triangles rendered, counting instances</th><td>≈ 1.50 billion</td></tr>
+<tr><th scope="row">Terrain and seabed</th><td>2,072,702 triangles</td></tr>
+<tr><th scope="row">Water, one closed mesh</th><td>1,228,778 triangles</td></tr>
+<tr><th scope="row">Vegetation models</th><td>1,653,757 triangles in 44 models, plus 12 palm models (507 k)</td></tr>
+<tr><th scope="row">Plant instances</th><td>120 palms, 7,508 mangroves, 59,637 other plants</td></tr>
+<tr><th scope="row">Asset library files</th><td>14, each written by its own script</td></tr>
+<tr><th scope="row">Materials and texture images</th><td>308 and 140</td></tr>
+<tr><th scope="row">Practical lights at dusk</th><td>dock 57, shop 21 (+4 on its sign), tiki bar 18, street lamps 21</td></tr>
+<tr><th scope="row">Samples per pixel</th><td>256 final (adaptive), 128 preview</td></tr>
+<tr><th scope="row">Film</th><td>60 s, 1920 × 1080, 24 fps, 11 shots</td></tr>
+<tr><th scope="row">Film frames rendered</th><td>1,464 at 1920 × 1080, 128 samples</td></tr>
+<tr><th scope="row">Film render (remote)</th><td>two rented RTX 4090 cards, about 8 to 10 seconds per frame per card</td></tr>
+<tr><th scope="row">Film render time</th><td>about 2 hours for the main film and just under 6 hours of rental in all, with the build-up film&#x27;s extra frames and the tests</td></tr>
+<tr><th scope="row">Film rental cost</th><td>US$ 5.72</td></tr>
+<tr><th scope="row">Render time, 2560 × 1440</th><td>87–313 s per frame (21 frames, GPU)</td></tr>
+<tr><th scope="row">Render time, 1280 × 720 preview</th><td>13.7–35.2 s per frame (GPU)</td></tr>
+<tr><th scope="row">Film pass</th><td>1.9 s per 2560 × 1440 frame</td></tr>
+<tr><th scope="row">Machine for the stills</th><td>MacBook Pro, Apple M4 Pro, 16-core GPU (Metal), 24 GB</td></tr>
+</tbody></table></div></div></section>
+<section class="block" aria-labelledby="h-honest"><div class="wrap">
+<div class="head"><p class="kicker mono">Honesty</p><h2 id="h-honest">What is physically modelled, and what is a shortcut</h2></div>
+<div class="lists"><div><h3>Modelled</h3><ul><li>Direct and bounce light are path-traced: up to six diffuse bounces, no lightmaps or probes.</li><li>Glossy reflections are traced too, so the water and glass reflect things outside the frame.</li><li>Water colour is real volume absorption inside one closed mesh, with refraction and Fresnel from a glass surface (IOR 1.33).</li><li>Sun shadows soften with distance because the sun lamp has a real angular size.</li><li>Aerial perspective comes from a thin scattering volume of haze, not a depth fog.</li><li>Depth of field comes from each camera&#x27;s f-stop and focus distance.</li><li>Dusk lights are emissive neon tubes, bulbs and area lights, not glow sprites.</li><li>The film&#x27;s motion blur is rendered with each frame, not added afterwards.</li></ul></div><div class="short"><h3>Shortcuts</h3><ul><li>The day sky is a photograph (Poly Haven, CC0) with its sun painted out and replaced by a lamp.</li><li>Golden-hour and dusk skies are painted gradients with flat procedural cirrus: no parallax and no cloud shadows. A set of volumetric cumulus clouds was built and tested, then dropped because in wide shots it read as computer-generated.</li><li>In the stills nothing moves. In the film only the camera and the water surface move (ripples, glitter and caustics drift with time); everything else is static: no people, no traffic, no boats under way, no wind in the palms.</li><li>Seabed caustics are a procedural pattern in the sand colour; they do not follow the real sun or waves.</li><li>Far keys and islets are simplified: height-field silhouettes with the tree canopy built into the terrain.</li><li>The plants are instanced copies of a few dozen models rather than unique trees; each instance gets its own scale, tilt and leaf tint.</li><li>Bloom, flare, halation, vignette and grain are compositor effects on the rendered image, not a simulated lens.</li><li>Some texture maps were halved in resolution to fit the scene into 24 GB of memory.</li></ul></div></div>
+</div></section>
+<section class="block" aria-labelledby="h-map"><div class="wrap">
+<div class="head"><p class="kicker mono">The layout</p><h2 id="h-map">The map</h2><p>The whole location from straight above, north up: the bay side at the top, the ocean side at the bottom, the channel between the two keys.</p></div>
+<figure class="map">
+<img src="img/map/layout_map_day.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Top-down map of Little Heron Key: two wooded keys joined by a highway bridge across a deep blue channel, an old viaduct beside it, a pier and boat basin on the bay side, seagrass flats and mangrove islets to the north and a beach to the south">
+<span class="pin" style="left:63.5%;top:59.5%" aria-hidden="true">1</span>
+<span class="pin" style="left:61.5%;top:53.0%" aria-hidden="true">2</span>
+<span class="pin" style="left:40.0%;top:45.0%" aria-hidden="true">3</span>
+<span class="pin" style="left:51.0%;top:33.0%" aria-hidden="true">4</span>
+<span class="pin" style="left:64.0%;top:82.0%" aria-hidden="true">5</span>
+<span class="pin" style="left:24.0%;top:20.0%" aria-hidden="true">6</span>
+<span class="pin" style="left:60.0%;top:18.0%" aria-hidden="true">7</span>
+<span class="pin" style="left:52.5%;top:67.5%" aria-hidden="true">8</span>
+<span class="pin" style="left:20.0%;top:67.5%" aria-hidden="true">9</span>
+<span class="pin" style="left:91.0%;top:55.0%" aria-hidden="true">10</span>
+</figure>
+<ol class="legend"><li><span class="n">1</span><span>Highway bridge over the main channel</span></li><li><span class="n">2</span><span>Old railway viaduct with its missing span</span></li><li><span class="n">3</span><span>Bait shop, pier and boat basin</span></li><li><span class="n">4</span><span>Dredged channel and a boat with its wake</span></li><li><span class="n">5</span><span>Main tidal channel</span></li><li><span class="n">6</span><span>Seagrass flats on the bay side</span></li><li><span class="n">7</span><span>Mangrove islets</span></li><li><span class="n">8</span><span>Ocean beach and sandbar spit</span></li><li><span class="n">9</span><span>Stilt houses</span></li><li><span class="n">10</span><span>The far key</span></li></ol>
+</div></section>
+</main>
+<footer class="wrap foot">
+<ul><li>Sky photographs: Poly Haven (CC0)</li><li>Props and some texture sets: Poly Haven (CC0)</li><li>Built with Blender</li><li><a href="https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far" rel="noopener noreferrer">The rendering breakdown this study follows</a></li></ul>
+</footer>
+<dialog class="lb" id="lb" aria-label="Full-size frame"><div class="lb-in">
+<figure class="lb-fig"><img src="img/final/CAM_J_Viaduct_day-1280.jpg" width="2560" height="1440" alt="View over a weathered rail and palm fronds down to a wooden pier with boats on clear turquoise water and mangrove islets beyond, in midday sun" loading="lazy" decoding="async"></figure>
+<div class="lb-bar"><div class="lb-cap"><div class="t" data-lb-title></div><div class="l" data-lb-line></div><div class="c mono" data-lb-cam></div></div><div class="lb-btns"><button type="button" data-lb-prev aria-label="Previous frame">&#8592;</button><button type="button" data-lb-next aria-label="Next frame">&#8594;</button><button type="button" data-lb-close aria-label="Close">Close</button></div></div>
+</div></dialog>
+</div>
+<script>
+(function(){
+  var D = {"stages": [{"key": "01_geometry", "title": "Geometry", "body": "What the ray tracer intersects, shaded as plain clay with ambient occlusion. Terrain and seabed are one crack-free mesh of 2.07 million triangles generated from a single height function, densest (0.31 m edges) around the camera area and coarse out to the far keys; the water is a separate 1.23-million-triangle mesh with its waves displaced into the geometry.", "note": "Matches the article's first stage: scene geometry and level of detail."}, {"key": "02_gbuffer_albedo", "title": "Surface colour, no light", "body": "The diffuse colour of every surface before any light arrives, the equivalent of a game's material buffer. Buildings, boats and props use a shared library of box-projected PBR materials; sand, seagrass, soil and foam are procedural shaders driven by masks from the same height function. The water is black here: the camera ray hits a glass surface, which has no diffuse colour of its own.", "note": "Matches the article's material / G-buffer pass."}, {"key": "03_direct_light_shadows", "title": "Direct light and shadows", "body": "The sun lamp by day and at golden hour; at dusk there is no sun at all, only the sky and the practical lights. Shadows are traced rather than mapped, and the sun has a real angular size (0.55° by day), so a frond shadow is sharp where it touches the ground and softens with distance. By day the photographed sun was painted out of the sky and replaced by a calibrated lamp.", "note": "Matches the article's direct lighting and shadow stage, done here with traced shadow rays."}, {"key": "04_plus_diffuse_bounce", "title": "Diffuse bounce light", "body": "Adds light that has bounced off other surfaces: the bridge soffit lit by the water below, the porch ceiling, colour bleeding off painted walls. Cycles follows up to six diffuse bounces per path, with no light probes and no baked lightmaps.", "note": "Matches the article's ray-traced global illumination stage."}, {"key": "05_plus_reflections", "title": "Glossy reflections", "body": "Adds glossy light: the sun glitter, reflections in the water surface, glass, gelcoat and wet sand, including objects outside the frame. Small waves come from an FFT wave-spectrum slope tile layered on top of the displaced mesh, so the glitter breaks up the way a wind-ruffled surface does.", "note": "Matches the article's ray-traced reflections stage."}, {"key": "06_plus_water", "title": "Water as its own pass", "body": "Adds light that travelled through the water. The water is one closed mesh with a volume inside, so depth colour comes from real absorption (red light is absorbed over twenty times faster than blue): white sand turns aqua, then turquoise, then blue in the channel. Fresnel and refraction come from the glass surface (IOR 1.33); the boat wake is baked into the mesh, and the seabed caustics and foam lines are shader patterns.", "note": "Matches the article's dedicated water rendering stage."}, {"key": "07_plus_sky_fog", "title": "Sky, clouds and lit haze", "body": "Adds the sky and the air. By day the sky is a photographed dome with its sun painted out. Golden hour and dusk are painted procedural skies: colour ramps against elevation and sun bearing, three layers of cirrus, a 0.62° sun disc with a soft glow at golden hour, and at dusk the afterglow, the earth's shadow and the pink Belt of Venus. A thin volume haze gives the aerial perspective, and the passes now add back up to the raw render.", "note": "Matches the article's sky, volumetric cloud and atmospheric fog stage."}, {"key": "08_final_film", "title": "Film treatment and the finished frame", "body": "Exposure, bloom, sun flare, halation, vignette, white balance, contrast, split tone and grain, all applied to scene-linear data before the AgX tone map, so glow only comes from pixels that are truly bright. The grade is a separate step on the saved multilayer EXR, about two seconds per 2560 × 1440 frame, so it can change without re-rendering.", "note": "Matches the article's post-processing stage and the finished 1440p frame."}], "sets": [{"label": "Beach, day", "imgs": [{"src": "img/breakdown/CAM_F_Beach_day/01_geometry.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_F_Beach_day/02_gbuffer_albedo.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_F_Beach_day/03_direct_light_shadows.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_F_Beach_day/04_plus_diffuse_bounce.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_F_Beach_day/05_plus_reflections.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_F_Beach_day/06_plus_water.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_F_Beach_day/07_plus_sky_fog.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_F_Beach_day/08_final_film.jpg", "w": 1600, "h": 900}]}, {"label": "Under the bridge", "imgs": [{"src": "img/breakdown/CAM_E_UnderBridge_day/01_geometry.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_E_UnderBridge_day/02_gbuffer_albedo.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_E_UnderBridge_day/03_direct_light_shadows.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_E_UnderBridge_day/04_plus_diffuse_bounce.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_E_UnderBridge_day/05_plus_reflections.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_E_UnderBridge_day/06_plus_water.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_E_UnderBridge_day/07_plus_sky_fog.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_E_UnderBridge_day/08_final_film.jpg", "w": 1600, "h": 900}]}, {"label": "Shop at dusk", "imgs": [{"src": "img/breakdown/CAM_G_ShopDusk_dusk/01_geometry.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_G_ShopDusk_dusk/02_gbuffer_albedo.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_G_ShopDusk_dusk/03_direct_light_shadows.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_G_ShopDusk_dusk/04_plus_diffuse_bounce.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_G_ShopDusk_dusk/05_plus_reflections.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_G_ShopDusk_dusk/06_plus_water.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_G_ShopDusk_dusk/07_plus_sky_fog.jpg", "w": 1600, "h": 900}, {"src": "img/breakdown/CAM_G_ShopDusk_dusk/08_final_film.jpg", "w": 1600, "h": 900}]}], "shots": [{"full": "img/final/CAM_J_Viaduct_day.jpg", "mid": "img/final/CAM_J_Viaduct_day-1280.jpg", "w": 2560, "h": 1440, "title": "From the old viaduct", "line": "Over the rail of the old railway bridge, down to the shop roof and the pier.", "cam": "CAM_J_Viaduct", "time": "Day", "alt": "View over a weathered rail and palm fronds down to a wooden pier with boats on clear turquoise water and mangrove islets beyond, in midday sun", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_A_Aerial_day.jpg", "mid": "img/final/CAM_A_Aerial_day-1280.jpg", "w": 2560, "h": 1440, "title": "The two keys from the air", "line": "Shop, pier and both bridges recede over the seagrass flats toward the far key.", "cam": "CAM_A_Aerial", "time": "Day", "alt": "Aerial view of two low wooded keys joined by a long highway bridge, with a pier, turquoise flats and mangrove islets, in midday sun", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_F_Beach_day.jpg", "mid": "img/final/CAM_F_Beach_day-1280.jpg", "w": 2560, "h": 1440, "title": "The beach and the flats", "line": "Low over wet sand on the ocean side, toward the sandbar and the bridge.", "cam": "CAM_F_Beach", "time": "Day", "alt": "Low view across a pale beach and shallow turquoise water toward a sandbar, palms and a distant bridge, in midday sun", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_D_Road_day.jpg", "mid": "img/final/CAM_D_Road_day-1280.jpg", "w": 2560, "h": 1440, "title": "The overseas highway", "line": "A driver's-eye view along the two-lane road, past utility poles and stilt houses.", "cam": "CAM_D_Road", "time": "Day", "alt": "Two-lane highway running along the key toward the bridge, lined with utility poles, scrub and stilt houses, in midday sun", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_E_UnderBridge_day.jpg", "mid": "img/final/CAM_E_UnderBridge_day-1280.jpg", "w": 2560, "h": 1440, "title": "Under the bridge", "line": "Piers recede over clear channel water; the deck's underside is lit by bounce light.", "cam": "CAM_E_UnderBridge", "time": "Day", "alt": "Low view under a concrete highway bridge, piers receding over clear turquoise water beside an old arched viaduct, in midday sun", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_K_DockDrone_day.jpg", "mid": "img/final/CAM_K_DockDrone_day-1280.jpg", "w": 2560, "h": 1440, "title": "Drone over the pier", "line": "The dock, its finger piers and the boat basin from above.", "cam": "CAM_K_DockDrone", "time": "Day", "alt": "Elevated view of a wooden dock with finger piers and boats in a dredged basin on pale flats, in midday sun", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_H_Top_day.jpg", "mid": "img/final/CAM_H_Top_day-1280.jpg", "w": 2560, "h": 1440, "title": "Straight down", "line": "The seagrass flats, the pier and the bridge from directly above.", "cam": "CAM_H_Top", "time": "Day", "alt": "Top-down view of turquoise flats with dark seagrass patches, a pier and a bridge crossing a deep blue channel, in midday sun", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_C_Sunset_golden.jpg", "mid": "img/final/CAM_C_Sunset_golden-1280.jpg", "w": 2560, "h": 1440, "title": "Into the sun", "line": "From the end of the pier, looking west along the glitter path over the bay.", "cam": "CAM_C_Sunset", "time": "Golden hour", "alt": "Weathered pier decking with coolers and posts, looking toward a low sun over calm water and a mangrove shore, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_F_Beach_golden.jpg", "mid": "img/final/CAM_F_Beach_golden-1280.jpg", "w": 2560, "h": 1440, "title": "The beach and the flats", "line": "Low over wet sand on the ocean side, toward the sandbar and the bridge.", "cam": "CAM_F_Beach", "time": "Golden hour", "alt": "Low view across a pale beach and shallow turquoise water toward a sandbar, palms and a distant bridge, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_I_Houses_golden.jpg", "mid": "img/final/CAM_I_Houses_golden-1280.jpg", "w": 2560, "h": 1440, "title": "The pink stilt house", "line": "A 62 mm view from the water of the pink house raised on its piles.", "cam": "CAM_I_Houses", "time": "Golden hour", "alt": "A pink wooden house raised on piles behind a shallow shore, seen from the water, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_A_Aerial_golden.jpg", "mid": "img/final/CAM_A_Aerial_golden-1280.jpg", "w": 2560, "h": 1440, "title": "The two keys from the air", "line": "Shop, pier and both bridges recede over the seagrass flats toward the far key.", "cam": "CAM_A_Aerial", "time": "Golden hour", "alt": "Aerial view of two low wooded keys joined by a long highway bridge, with a pier, turquoise flats and mangrove islets, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_D_Road_golden.jpg", "mid": "img/final/CAM_D_Road_golden-1280.jpg", "w": 2560, "h": 1440, "title": "The overseas highway", "line": "A driver's-eye view along the two-lane road, past utility poles and stilt houses.", "cam": "CAM_D_Road", "time": "Golden hour", "alt": "Two-lane highway running along the key toward the bridge, lined with utility poles, scrub and stilt houses, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_K_DockDrone_golden.jpg", "mid": "img/final/CAM_K_DockDrone_golden-1280.jpg", "w": 2560, "h": 1440, "title": "Drone over the pier", "line": "The dock, its finger piers and the boat basin from above.", "cam": "CAM_K_DockDrone", "time": "Golden hour", "alt": "Elevated view of a wooden dock with finger piers and boats in a dredged basin on pale flats, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_E_UnderBridge_golden.jpg", "mid": "img/final/CAM_E_UnderBridge_golden-1280.jpg", "w": 2560, "h": 1440, "title": "Under the bridge", "line": "Piers recede over clear channel water; the deck's underside is lit by bounce light.", "cam": "CAM_E_UnderBridge", "time": "Golden hour", "alt": "Low view under a concrete highway bridge, piers receding over clear turquoise water beside an old arched viaduct, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_J_Viaduct_golden.jpg", "mid": "img/final/CAM_J_Viaduct_golden-1280.jpg", "w": 2560, "h": 1440, "title": "From the old viaduct", "line": "Over the rail of the old railway bridge, down to the shop roof and the pier.", "cam": "CAM_J_Viaduct", "time": "Golden hour", "alt": "View over a weathered rail and palm fronds down to a wooden pier with boats on clear turquoise water and mangrove islets beyond, at golden hour", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_G_ShopDusk_dusk.jpg", "mid": "img/final/CAM_G_ShopDusk_dusk-1280.jpg", "w": 2560, "h": 1440, "title": "The bait shop at dusk", "line": "The porch from the pier, with the neon signs and festoon bulbs on.", "cam": "CAM_G_ShopDusk", "time": "Dusk", "alt": "A clapboard bait shop on a pier at blue hour, neon signs and string lights glowing on the porch, at dusk", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_L_ShopWater_dusk.jpg", "mid": "img/final/CAM_L_ShopWater_dusk-1280.jpg", "w": 2560, "h": 1440, "title": "The shop from the water", "line": "Half a metre above the basin at dusk, looking back at the lit porch.", "cam": "CAM_L_ShopWater", "time": "Dusk", "alt": "The bait shop at dusk seen from just above the water, its porch lights reflected in the basin, at dusk", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_C_Sunset_dusk.jpg", "mid": "img/final/CAM_C_Sunset_dusk-1280.jpg", "w": 2560, "h": 1440, "title": "Into the afterglow", "line": "From the end of the pier into the afterglow, the mangrove islets in silhouette.", "cam": "CAM_C_Sunset", "time": "Dusk", "alt": "View from the end of a pier at dusk toward an orange afterglow over calm water, with mangrove islets in dark silhouette, at dusk", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_A_Aerial_dusk.jpg", "mid": "img/final/CAM_A_Aerial_dusk-1280.jpg", "w": 2560, "h": 1440, "title": "The two keys from the air", "line": "Shop, pier and both bridges recede over the seagrass flats toward the far key.", "cam": "CAM_A_Aerial", "time": "Dusk", "alt": "Aerial view of two low wooded keys joined by a long highway bridge, with a pier, turquoise flats and mangrove islets, at dusk", "preview": false, "res": "2560 × 1440"}, {"full": "img/final/CAM_K_DockDrone_dusk.jpg", "mid": "img/final/CAM_K_DockDrone_dusk-1280.jpg", "w": 2560, "h": 1440, "title": "Drone over the pier", "line": "The dock, its finger piers and the boat basin from above.", "cam": "CAM_K_DockDrone", "time": "Dusk", "alt": "Elevated view of a wooden dock with finger piers and boats in a dredged basin on pale flats, at dusk", "preview": false, "res": "2560 × 1440"}], "compare": [{"before": "img/compare/final_CAM_G_ShopDusk_dusk_before.jpg", "after": "img/compare/final_CAM_G_ShopDusk_dusk_after.jpg", "w": 1600, "h": 900, "label": "The bait shop at dusk, dusk", "seg": "The bait shop at dusk", "caption": "CAM_G_ShopDusk · dusk · drag, or use the arrow keys"}, {"before": "img/compare/final_CAM_C_Sunset_golden_before.jpg", "after": "img/compare/final_CAM_C_Sunset_golden_after.jpg", "w": 1600, "h": 900, "label": "Into the sun, golden hour", "seg": "Into the sun", "caption": "CAM_C_Sunset · golden hour · drag, or use the arrow keys"}, {"before": "img/compare/final_CAM_F_Beach_day_before.jpg", "after": "img/compare/final_CAM_F_Beach_day_after.jpg", "w": 1600, "h": 900, "label": "The beach and the flats, day", "seg": "The beach and the flats", "caption": "CAM_F_Beach · day · drag, or use the arrow keys"}]};
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+  };
+  var pre = {};
+  function preload(u){ if(!u || pre[u]) return; var im = new Image(); im.decoding = 'async'; im.src = u; pre[u] = im; }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- stage stepper ---------- */
+  var st = document.getElementById('stepper');
+  if (st && D.sets.length) {
+    var layers = st.querySelectorAll('.stage-img');
+    var front = 0, si = 0, set = 0;
+    var steps = st.querySelectorAll('.step');
+    var segs = st.querySelectorAll('[data-set]');
+    var prev = st.querySelector('[data-prev]'), next = st.querySelector('[data-next]');
+    var el = {
+      title: st.querySelector('[data-cap-title]'), key: st.querySelector('[data-cap-key]'),
+      body: st.querySelector('[data-cap-body]'), note: st.querySelector('[data-cap-note]'),
+      count: st.querySelector('[data-count]')
+    };
+    var saved = parseInt(store.get('lhk-set') || '0', 10);
+    if (saved >= 0 && saved < D.sets.length) set = saved;
+    function img(s, i){ return D.sets[s].imgs[i]; }
+    function show(i, s){
+      if (s === undefined) s = set;
+      i = Math.max(0, Math.min(7, i));
+      var changed = (i !== si || s !== set);
+      si = i; set = s;
+      var S = D.stages[i], im = img(s, i);
+      el.title.textContent = S.title; el.key.textContent = S.key;
+      el.body.textContent = S.body; el.note.textContent = S.note;
+      el.count.textContent = 'Stage ' + pad(i + 1) + ' / 08';
+      for (var k = 0; k < steps.length; k++) {
+        if (k === i) steps[k].setAttribute('aria-current', 'step'); else steps[k].removeAttribute('aria-current');
+      }
+      for (var j = 0; j < segs.length; j++) segs[j].setAttribute('aria-pressed', j === s ? 'true' : 'false');
+      prev.disabled = (i === 0); next.disabled = (i === 7);
+      var cur = layers[front], back = layers[1 - front];
+      var alt = D.sets[s].label + ', stage ' + pad(i + 1) + ': ' + S.title;
+      if (changed) {
+        back.onload = null;
+        var swap = function(){
+          back.classList.add('on'); back.removeAttribute('aria-hidden');
+          cur.classList.remove('on'); cur.setAttribute('aria-hidden', 'true');
+          front = 1 - front;
+        };
+        back.width = im.w; back.height = im.h; back.alt = alt;
+        back.loading = 'eager';
+        if (back.getAttribute('src') === im.src && back.complete) { swap(); }
+        else {
+          back.src = im.src;
+          if (back.decode) back.decode().then(swap, swap); else back.onload = swap;
+        }
+      } else { cur.alt = alt; }
+      [i - 1, i + 1, i + 2].forEach(function(n){ if (n >= 0 && n < 8) preload(img(s, n).src); });
+      var sb = steps[i], p = sb && sb.parentNode;
+      if (p && p.scrollWidth > p.clientWidth) {
+        var pr = p.getBoundingClientRect(), br = sb.getBoundingClientRect();
+        var d = br.left < pr.left ? br.left - pr.left : (br.right > pr.right ? br.right - pr.right : 0);
+        if (d) p.scrollBy({left: d, behavior: (reduce && reduce.matches) ? 'auto' : 'smooth'});
+      }
+    }
+    for (var k = 0; k < steps.length; k++) (function(k){
+      steps[k].addEventListener('click', function(){ show(k); });
+    })(k);
+    for (var j = 0; j < segs.length; j++) (function(j){
+      segs[j].addEventListener('click', function(){ store.set('lhk-set', String(j)); show(si, j);
+        for (var n = 0; n < 8; n++) preload(img(j, n).src); });
+    })(j);
+    prev.addEventListener('click', function(){ show(si - 1); });
+    next.addEventListener('click', function(){ show(si + 1); });
+    st.addEventListener('keydown', function(e){
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      var n = null;
+      if (e.key === 'ArrowRight') n = si + 1; else if (e.key === 'ArrowLeft') n = si - 1;
+      else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = 7;
+      if (n === null) return;
+      e.preventDefault(); show(n);
+      if (t && t.classList && t.classList.contains('step')) steps[si].focus();
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){
+        if (es.some(function(x){ return x.isIntersecting; })) {
+          for (var n = 0; n < 3; n++) preload(img(set, n).src); io.disconnect();
+        }
+      }, {rootMargin: '600px'});
+      io.observe(st);
+    }
+    show(0, set);
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lb');
+  if (lb && D.shots.length) {
+    var li = 0, opener = null;
+    var lim = lb.querySelector('img');
+    var lt = lb.querySelector('[data-lb-title]'), ll = lb.querySelector('[data-lb-line]'), lc = lb.querySelector('[data-lb-cam]');
+    function render(){
+      var s = D.shots[li];
+      lim.width = s.w; lim.height = s.h; lim.alt = s.alt;
+      lim.src = s.mid;
+      if (s.full !== s.mid) {
+        var want = s.full, im = new Image();
+        im.onload = function(){ if (D.shots[li].full === want) lim.src = want; };
+        im.src = want;
+      }
+      lt.textContent = s.title; ll.textContent = s.line;
+      lc.textContent = s.cam + ' · ' + s.time + (s.preview ? ' · preview render, ' + s.res : ' · ' + s.res) +
+        ' · ' + (li + 1) + ' / ' + D.shots.length;
+      [li - 1, li + 1].forEach(function(n){ var x = D.shots[(n + D.shots.length) % D.shots.length]; preload(x.full); });
+    }
+    function open(i, from){
+      li = i; opener = from || null; render();
+      if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+      var c = lb.querySelector('[data-lb-close]'); if (c) c.focus();
+    }
+    function close(){ if (typeof lb.close === 'function') lb.close(); else { lb.removeAttribute('open'); onClose(); } }
+    function onClose(){ if (opener) opener.focus(); }
+    function step(d){ li = (li + d + D.shots.length) % D.shots.length; render(); }
+    document.querySelectorAll('[data-shot]').forEach(function(b){
+      b.addEventListener('click', function(){ open(parseInt(b.getAttribute('data-shot'), 10), b); });
+    });
+    lb.querySelector('[data-lb-prev]').addEventListener('click', function(){ step(-1); });
+    lb.querySelector('[data-lb-next]').addEventListener('click', function(){ step(1); });
+    lb.querySelector('[data-lb-close]').addEventListener('click', close);
+    lb.addEventListener('close', onClose);
+    lb.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'Escape' && typeof lb.showModal !== 'function') { close(); }
+    });
+    lb.addEventListener('click', function(e){
+      if (e.target === lb || e.target.classList.contains('lb-fig') || e.target.classList.contains('lb-in')) close();
+    });
+  }
+
+  /* ---------- before / after ---------- */
+  var cw = document.getElementById('compare');
+  if (cw && D.compare.length) {
+    var c = cw.querySelector('.cmp'), r = c.querySelector('input');
+    var bI = c.querySelector('.before'), aI = c.querySelector('.after'), cap = cw.querySelector('[data-cmp-cap]');
+    var cs = cw.querySelectorAll('[data-cmp]');
+    function setPos(v){ v = Math.max(0, Math.min(100, v)); r.value = v; c.style.setProperty('--pos', v + '%');
+      r.setAttribute('aria-valuetext', Math.round(v) + '% ungraded'); }
+    function pick(i){
+      var p = D.compare[i];
+      bI.src = p.before; bI.width = p.w; bI.height = p.h; bI.alt = p.label + ', ungraded render';
+      aI.src = p.after; aI.width = p.w; aI.height = p.h; aI.alt = p.label + ', finished frame';
+      cap.textContent = p.caption;
+      for (var k = 0; k < cs.length; k++) cs[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    }
+    for (var k = 0; k < cs.length; k++) (function(k){ cs[k].addEventListener('click', function(){ pick(k); }); })(k);
+    r.addEventListener('input', function(){ setPos(parseFloat(r.value)); });
+    r.addEventListener('keydown', function(){ c.classList.add('kb'); });
+    r.addEventListener('blur', function(){ c.classList.remove('kb'); });
+    var drag = false;
+    function at(e){ var b = c.getBoundingClientRect(); setPos((e.clientX - b.left) / b.width * 100); }
+    c.addEventListener('pointerdown', function(e){
+      drag = true; c.classList.remove('kb'); at(e);
+      try { c.setPointerCapture(e.pointerId); } catch(x){}
+      try { r.focus({preventScroll: true}); } catch(x){ r.focus(); }
+    });
+    c.addEventListener('pointermove', function(e){ if (drag) at(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(t){ c.addEventListener(t, function(){ drag = false; }); });
+    setPos(50);
+  }
+})();
+</script>
+</body></html>

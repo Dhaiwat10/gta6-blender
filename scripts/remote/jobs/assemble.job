@@ -1,0 +1,13 @@
+# Job C: build-up film construction frames (clay passes + film_assemble hook), 32 spp, frames stay on the host
+QUEUE 1/4,2/4,3/4,4/4
+LINK renders/film/assemble_c%s.log
+ARG --out
+ARG renders/film/assemble_exr
+ARG --shots
+ARG all
+ARG --frames
+ARG buildup-assemble
+ARG --extra
+ARG --passes clay --assemble
+ARG --plan-cmd
+ARG python3 scripts/film_buildup_plan.py --ranges assemble

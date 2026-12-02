@@ -1,0 +1,13 @@
+# Job B: build-up film light-pass frames (breakdown passes), 128 spp, threshold 0.01, frames stay on the host
+QUEUE 1/4,2/4,3/4,4/4
+LINK renders/film/passes_c%s.log
+ARG --out
+ARG renders/film/passes_exr
+ARG --shots
+ARG all
+ARG --frames
+ARG buildup-passes
+ARG --extra
+ARG --passes breakdown
+ARG --plan-cmd
+ARG python3 scripts/film_buildup_plan.py --ranges passes
