@@ -1,8 +1,8 @@
 # Little Heron Key
 
-<a href="video/keylento.mp4"><img src="media/keylento_splash.webp" width="100%" alt="Opening of the film: a drone shot over a turquoise channel in the Florida Keys, with a road bridge, a dock and a bait shop"></a>
+<a href="video/keylento.mp4?raw=true"><img src="media/keylento_splash.webp" width="100%" alt="Opening of the film: a drone shot over a turquoise channel in the Florida Keys, with a road bridge, a dock and a bait shop"></a>
 
-<p align="center"><a href="video/keylento.mp4"><b>▶ Watch the full cut with sound (51 s)</b></a></p>
+<p align="center">The opening ten seconds, on a loop. <a href="video/keylento.mp4?raw=true"><b>Download the full cut with sound</b></a> (51 s, 64 MB).</p>
 
 An original Florida-Keys-style location, built in Blender 5.3 and rendered with Cycles: a low limestone key, a two-lane overseas highway on a concrete bridge across a turquoise channel, a derelict arched railway viaduct beside it, a bait shop with a dock, palms, mangrove islets, shallow flats and deep water.
 
@@ -14,12 +14,12 @@ It started from [ben3d's article on GTA VI's graphics rendering](https://ben3d.c
 
 | File | What it is |
 |---|---|
-| [`video/keylento.mp4`](video/keylento.mp4) | The cut. 51 s, 1080p, with a title card and music. |
-| [`video/little_heron_key_buildup.mp4`](video/little_heron_key_buildup.mp4) | The build-up film. Same shots and camera moves, but each scene is built from flat land while it is on screen. 60 s, 1080p, silent. |
+| [`video/keylento.mp4`](video/keylento.mp4) | The cut. 51 s, 1080p, 64 MB, with a title card and music. |
+| [`video/little_heron_key_buildup.mp4`](video/little_heron_key_buildup.mp4) | The build-up film. Same shots and camera moves, but each scene is built from flat land while it is on screen. 60 s, 1080p, 75 MB, silent. |
 
-[![Build-up film: a frame with the stage label on screen](gallery/img/video/buildup_poster.jpg)](video/little_heron_key_buildup.mp4)
+[![Build-up film: a frame with the stage label on screen](gallery/img/video/buildup_poster.jpg)](video/little_heron_key_buildup.mp4?raw=true)
 
-The build-up film takes every shot through eight stages:
+GitHub does not play video files in the browser, so the links download them. The build-up film takes every shot through eight stages:
 
 1. Geometry
 2. Base colour
