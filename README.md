@@ -1,6 +1,6 @@
 # Little Heron Key — GTA VI Key Lento Study
 
-**[View the interactive showcase → key-lento.pages.dev](https://key-lento.pages.dev)**
+**[View the interactive showcase → gta6.dhaiwat.com](https://gta6.dhaiwat.com)**
 
 <a href="video/keylento.mp4?raw=true"><img src="media/keylento_splash.webp" width="100%" alt="Opening aerial shot of Little Heron Key: a GTA VI Key Lento inspired highway bridge, old railway viaduct, bait shop, timber pier, and turquoise channel in midday sun"></a>
 
@@ -45,7 +45,7 @@ Each shot in the build-up film steps through eight render stages:
 <img src="gallery/img/final/CAM_K_DockDrone_dusk-1280.jpg" width="49%" alt="Elevated dusk view of the bait shop, timber dock, and boat basin">
 </p>
 
-All 20 full-resolution stills, interactive before/after film-grade sliders, 8-stage pass breakdowns, and web-sized video encodes are live at **[key-lento.pages.dev](https://key-lento.pages.dev)** and stored locally in [`gallery/`](gallery/) (serve via `python3 -m http.server -d gallery`).
+All 20 full-resolution stills, interactive before/after film-grade sliders, 8-stage pass breakdowns, and web-sized video encodes are live at **[gta6.dhaiwat.com](https://gta6.dhaiwat.com)** and stored locally in [`gallery/`](gallery/) (serve via `python3 -m http.server -d gallery`).
 
 ## How It Works
 
