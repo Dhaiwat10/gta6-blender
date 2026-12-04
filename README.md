@@ -1,87 +1,99 @@
-# Little Heron Key
+# Little Heron Key — GTA VI Key Lento Study
 
-<a href="video/keylento.mp4?raw=true"><img src="media/keylento_splash.webp" width="100%" alt="Opening of the film: a drone shot over a turquoise channel in the Florida Keys, with a road bridge, a dock and a bait shop"></a>
+**[View the interactive showcase → key-lento.pages.dev](https://key-lento.pages.dev)**
 
-<p align="center">The opening ten seconds, on a loop. <a href="video/keylento.mp4?raw=true"><b>Download the full cut with sound</b></a> (51 s, 64 MB).</p>
+<a href="video/keylento.mp4?raw=true"><img src="media/keylento_splash.webp" width="100%" alt="Opening aerial shot of Little Heron Key: a GTA VI Key Lento inspired highway bridge, old railway viaduct, bait shop, timber pier, and turquoise channel in midday sun"></a>
 
-An original Florida-Keys-style location, built in Blender 5.3 and rendered with Cycles: a low limestone key, a two-lane overseas highway on a concrete bridge across a turquoise channel, a derelict arched railway viaduct beside it, a bait shop with a dock, palms, mangrove islets, shallow flats and deep water.
+<p align="center">Opening ten-second preview loop · <a href="video/keylento.mp4?raw=true"><b>Download full cut with audio</b></a> (51 s · 1080p · 64 MB)</p>
 
-It started from [ben3d's article on GTA VI's graphics rendering](https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far). The scene is a study of how a modern open-world frame is put together (geometry, direct light, bounce light, reflections, water, sky and haze, film treatment), set in the kind of place the game's Keys region is modelled on.
+A partial procedural recreation of **Key Lento** from **GTA VI** (named *Little Heron Key* in the scene files), built from scratch in Blender 5.3 and rendered with Cycles. The location spans two limestone keys linked by a two-lane concrete highway bridge and a derelict arched railway viaduct, alongside a waterfront bait shop, timber pier, pastel stilt houses, palms, mangrove islets, shallow seagrass flats, and a deep tidal channel.
 
-> Fan project. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. "Grand Theft Auto" and the GTA VI logo are their trademarks; the logo appears only as the title card of the cut above. The place and its names are fictional, and nothing here is taken from any game.
+The build combines GTA VI's Leonida Keys aesthetic with [ben3d's breakdown of GTA VI's graphics rendering pipeline](https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far), reconstructing an open-world frame across eight render stages: geometry, albedo, direct lighting, diffuse global illumination, glossy reflections, volumetric water, sky and atmospheric haze, and final film grading.
 
-## Videos
+> **Fan project:** Unaffiliated with Rockstar Games or Take-Two Interactive. "Grand Theft Auto" and the GTA VI logo are trademarks of Take-Two Interactive (the logo appears only as the title card in `video/keylento.mp4`). All geometry, shaders, and scripts here were authored from scratch or sourced from CC0 libraries.
 
-| File | What it is |
+## Films
+
+| File | Details |
 |---|---|
-| [`video/keylento.mp4`](video/keylento.mp4) | The cut. 51 s, 1080p, 64 MB, with a title card and music. |
-| [`video/little_heron_key_buildup.mp4`](video/little_heron_key_buildup.mp4) | The build-up film. Same shots and camera moves, but each scene is built from flat land while it is on screen. 60 s, 1080p, 75 MB, silent. |
+| [`video/keylento.mp4`](video/keylento.mp4) | Main edit — 51 s, 1920×1080, 24 fps, 64 MB, with title card and audio. |
+| [`video/little_heron_key_buildup.mp4`](video/little_heron_key_buildup.mp4) | Stage build-up — 60 s, 1920×1080, 24 fps, 75 MB, silent. Same eleven shots, assembling the geometry and layering all eight render passes on screen. |
 
-[![Build-up film: a frame with the stage label on screen](gallery/img/video/buildup_poster.jpg)](video/little_heron_key_buildup.mp4?raw=true)
+[![Stage build-up film preview](gallery/img/video/buildup_poster.jpg)](video/little_heron_key_buildup.mp4?raw=true)
 
-GitHub does not play video files in the browser, so the links download them. The build-up film takes every shot through eight stages:
+*GitHub does not play `.mp4` files inline; both links download the video directly. Higher-bitrate master encodes are attached to the [latest release](../../releases/latest).*
 
-1. Geometry
-2. Base colour
-3. Direct light and shadows
-4. Bounce light
-5. Reflections
-6. Water
-7. Sky and haze
-8. Final film
+Each shot in the build-up film steps through eight render stages:
 
-The full-quality masters of the 60 s film and the build-up film are attached to the [latest release](../../releases/latest).
+1. **Geometry** — clay shading with ambient occlusion
+2. **Base color** — unlit diffuse albedo
+3. **Direct light & shadows** — sun lamp and practical fixtures
+4. **Bounce light** — multi-bounce diffuse GI
+5. **Reflections** — ray-traced glossy reflections and wave glitter
+6. **Water** — refractive surface and depth-based volume absorption
+7. **Sky & haze** — sky dome and volumetric aerial perspective
+8. **Final film** — scene-linear bloom, halation, color grade, grain, and AgX tone mapping
 
 ## Stills
 
 <p>
-<img src="gallery/img/final/CAM_A_Aerial_day-1280.jpg" width="49%" alt="Aerial view of the key by day">
-<img src="gallery/img/final/CAM_E_UnderBridge_day-1280.jpg" width="49%" alt="Under the road bridge, lit by light bouncing off the water">
-<img src="gallery/img/final/CAM_F_Beach_day-1280.jpg" width="49%" alt="The beach by day with the bridge behind">
-<img src="gallery/img/final/CAM_C_Sunset_golden-1280.jpg" width="49%" alt="The dock at golden hour">
-<img src="gallery/img/final/CAM_G_ShopDusk_dusk-1280.jpg" width="49%" alt="The bait shop at dusk with its lights on">
-<img src="gallery/img/final/CAM_K_DockDrone_dusk-1280.jpg" width="49%" alt="The dock from above at dusk">
+<img src="gallery/img/final/CAM_A_Aerial_day-1280.jpg" width="49%" alt="Midday aerial view across Little Heron Key, both bridges, and the bay flats">
+<img src="gallery/img/final/CAM_E_UnderBridge_day-1280.jpg" width="49%" alt="Beneath Heron Cut Bridge, with turquoise water bouncing light onto the concrete soffit">
+<img src="gallery/img/final/CAM_F_Beach_day-1280.jpg" width="49%" alt="Ocean-side beach with kayak, leaning palm, and highway bridge in midday sun">
+<img src="gallery/img/final/CAM_C_Sunset_golden-1280.jpg" width="49%" alt="Looking west from the timber pier into a low golden-hour sun">
+<img src="gallery/img/final/CAM_G_ShopDusk_dusk-1280.jpg" width="49%" alt="Heron's Bait & Tackle at dusk with neon signs and string lights glowing">
+<img src="gallery/img/final/CAM_K_DockDrone_dusk-1280.jpg" width="49%" alt="Elevated dusk view of the bait shop, timber dock, and boat basin">
 </p>
 
-All twenty stills, before-and-after comparisons and the stage breakdowns are in [`gallery/`](gallery/).
+All 20 full-resolution stills, interactive before/after film-grade sliders, 8-stage pass breakdowns, and web-sized video encodes are live at **[key-lento.pages.dev](https://key-lento.pages.dev)** and stored locally in [`gallery/`](gallery/) (serve via `python3 -m http.server -d gallery`).
 
-## How it is built
+## How It Works
 
-The scene is code. Apart from the Poly Haven props, nothing was modelled by hand.
+Every structure, landscape feature, and scatter system in the scene is generated from Python scripts—only small decorative props and PBR texture maps are sourced from Poly Haven. The codebase was written by Claude Code agents working against [`SCENE_SPEC.md`](SCENE_SPEC.md), with per-asset build logs archived in [`reports/`](reports/).
 
-- Each asset comes from one generator script: `scripts/build_<name>.py` writes `assets/<name>.blend` (terrain and water, highway, viaduct, shop, dock, houses, boats, pickup, palms, vegetation, roadside, sky).
-- `scripts/assemble.py` builds the master scene `scene/keys_scene.blend` from those libraries: it places the structures, scatters the vegetation, and sets the cameras and the time of day (day, golden hour, dusk).
-- `scripts/film_shots.py` holds the shot table of the 60 s film (11 shots, 1,440 frames at 24 fps). `scripts/render_film.py` renders it and `scripts/film_cut_grade.py` and the other `film_*.py` scripts grade and cut it.
-- `scripts/film_buildup_*.py` plan and composite the build-up film from construction frames and light passes.
-- `scripts/remote/` is the kit that sent the render to a rented GPU machine.
+- **Asset generators (`scripts/build_<name>.py`):** Each script builds one self-contained `.blend` library from scratch (`terrain`, `highway`, `viaduct`, `shop`, `dock`, `houses`, `marine`, `pickup`, `palms`, `vegetation`, `roadside`, `sky`, and `lib_materials`).
+- **Master assembly (`scripts/assemble.py`):** Links and appends all asset libraries into `scene/keys_scene.blend`, scatters ~67,000 vegetation instances using heightfield land-cover masks, places cameras and practical lighting, switches time-of-day presets (`day`, `golden`, `dusk`), and audits placement.
+- **Animation & grading (`scripts/film_*.py`, `scripts/render_film.py`):** Defines the 11-shot camera table (1,440 frames at 24 fps, plus 24 dissolve-handle frames), renders multilayer EXRs, and composites the final film grade and pass breakdowns.
+- **Remote GPU render kit (`scripts/remote/`):** Bundles dependencies, distributes shots across rented Linux NVIDIA GPUs, verifies frame parity against local Metal renders, and syncs finished EXRs back.
 
-The film is 1,464 frames at 1920×1080 and 128 samples per pixel. It rendered in 1 h 56 min on two rented RTX 4090s. The whole rental, including the build-up film's extra frames and the tests, cost US$ 5.72.
+### Render Figures
 
-The work was done by Claude Code agents driving Blender through Python. [`SCENE_SPEC.md`](SCENE_SPEC.md) is the contract they worked from and [`reports/`](reports/) holds their build notes for each asset.
-
-## What is where
-
-| Path | Contents |
+| Metric | Value |
 |---|---|
-| `SCENE_SPEC.md` | The scene specification: layout, conventions, quality bar |
-| `scripts/` | Generator, assembly, film and render scripts |
-| `reports/` | Build notes for each asset, with known issues |
-| `gallery/` | The project's gallery page with stills, comparisons and web-size videos. Serve the folder with any static web server and open `index.html` |
-| `video/` | The two videos above |
-| `media/` | The preview and poster used at the top of this page |
+| Scene complexity | 2,104 objects · 69,985 mesh instances · ~1.50B rendered triangles |
+| Stills (local) | 20 frames @ 2560×1440, 256 spp · Apple M4 Pro (Metal) · 87–313 s/frame |
+| Film (remote) | 1,464 frames @ 1920×1080, 128 spp · 2× rented RTX 4090 · 1 h 56 m |
+| Total GPU rental | $5.72 (including main film, build-up passes, and test frames) |
 
-The Blender files and textures are too large for git, so they are attached to the [latest release](../../releases/latest):
+## Repository Layout
 
-| Release file | Goes in |
+| Path | Description |
 |---|---|
-| `keys_scene.blend` (398 MB) | `scene/` |
-| `textures.zip` (183 MB) | unzip at the repository root, giving `textures/` |
-| `assets.zip` (938 MB) | unzip at the repository root, giving `assets/`. Only needed to rebuild the scene |
+| [`SCENE_SPEC.md`](SCENE_SPEC.md) | Master scene specification: coordinates, road profile, lighting presets, cameras, and conventions |
+| [`scripts/`](scripts/) | Procedural asset generators, assembly, rendering, compositing, and gallery build scripts |
+| [`scripts/remote/`](scripts/remote/) | Remote Linux GPU rendering and synchronization tooling |
+| [`reports/`](reports/) | Per-asset build logs, triangle budgets, and known caveats |
+| [`gallery/`](gallery/) | Standalone HTML presentation page with stills, pass stepper, grade comparisons, and web videos |
+| [`video/`](video/) | Full-resolution 1080p cuts (`keylento.mp4` and `little_heron_key_buildup.mp4`) |
+| [`media/`](media/) | Animated WebP splash and poster image used in this README |
 
-To look around, put `keys_scene.blend` and `textures/` in place and open the scene in Blender 5.3 or newer. To rebuild it, run the `build_*.py` scripts and then `assemble.py` with headless Blender; `SCENE_SPEC.md` has the commands. `assets/lib_props.blend` (the Poly Haven models, resized and cleaned up) has no generator script, so take that one from `assets.zip`.
+## Opening or Rebuilding the Scene
+
+Binary `.blend` libraries and texture packs are hosted on the [latest release](../../releases/latest) rather than committed to Git:
+
+| Release asset | Destination | Notes |
+|---|---|---|
+| `keys_scene.blend` (398 MB) | `scene/` | Assembled master scene |
+| `textures.zip` (183 MB) | Repo root (`textures/`) | Heightmaps, wave slopes, HDRIs, and baked skies |
+| `assets.zip` (938 MB) | Repo root (`assets/`) | Individual asset libraries; only required for rebuilding |
+
+**To inspect the finished scene:** place `keys_scene.blend` in `scene/`, extract `textures.zip` into the repo root, and open `scene/keys_scene.blend` in Blender 5.3 or newer.
+
+**To rebuild from Python:** extract `assets/lib_props.blend` from `assets.zip` (the normalized Poly Haven prop library has no generator script), run the `scripts/build_*.py` generators with headless Blender, and finish with `scripts/assemble.py`. See [`SCENE_SPEC.md`](SCENE_SPEC.md) for the exact command flags.
 
 ## Credits
 
-- The idea and the list of frame stages come from [ben3d's article](https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far).
-- Surface textures, the small props and the three sky HDRIs are from [Poly Haven](https://polyhaven.com) (CC0). The models and their authors are listed in [`reports/props.md`](reports/props.md), the textures and skies in [`reports/materials.md`](reports/materials.md).
-- The music in `keylento.mp4` belongs to its rights holders.
+- **Author:** [Dhaiwat](https://github.com/Dhaiwat10)
+- **Concept & frame stages:** [GTA 6 Graphics & Rendering: What We Know So Far](https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far) by ben3d.
+- **Textures, props, and sky HDRIs:** [Poly Haven](https://polyhaven.com) (CC0). Individual asset credits are listed in [`reports/props.md`](reports/props.md) and [`reports/materials.md`](reports/materials.md).
+- **Audio:** The music track in `video/keylento.mp4` remains the property of its respective rights holders.

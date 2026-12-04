@@ -1,302 +1,219 @@
-# Little Heron Key — scene spec (single source of truth)
+# Little Heron Key (Key Lento Study) — Scene Specification
 
-An original Florida-Keys-style location built in Blender 5.3 and rendered with Cycles:
-a low limestone key, a two-lane overseas highway that climbs onto a concrete bridge across a
-turquoise channel, a derelict arched railway viaduct beside it, a bait shop with a dock on the
-bay side, palms, mangrove islets, shallow flats and deep water. Fictional place, fictional
-names ("Little Heron Key", "Heron Cut", "Heron's Bait & Tackle", mile marker 61). No real
-brands, no logos, nothing copied from any game.
+Master technical specification for **Little Heron Key**, a partial procedural recreation of **Key Lento** from **GTA VI**, built in Blender 5.3 and rendered with Cycles. The location comprises two low limestone keys linked by a concrete highway bridge and a derelict arched railway viaduct, with a bait shop and timber pier on the bay side, stilt houses, palms, mangrove islets, shallow seagrass flats, and a deep tidal channel.
 
-This file is the contract between every agent working on the scene. If you need to deviate,
-say so in your final report; do not silently change shared numbers.
+In-scene signage uses original fictional names (`Little Heron Key`, `Heron Cut`, `Heron's Bait & Tackle`, Mile Marker 61). Shared dimensions, coordinates, naming rules, and material keys in this document act as the contract across every generator and assembly script.
 
-## 1. Why the scene looks the way it does
+## 1. Frame Breakdown Targets
 
-The scene is a study of a modern open-world frame, stage by stage. Every stage must have
-something in the scene that shows it off:
+Each stage of the rendering study maps to concrete scene features designed to exercise it:
 
-| Frame stage | What must be visible in this scene |
+| Stage | Target scene elements |
 |---|---|
-| Geometry / LOD / tessellation | dense detail near cameras, cheap silhouettes far away, real displacement on sand, rock, waves |
-| Direct light + shadows | one sun, contact-hard / distance-soft shadows (sun angular size ~0.53 deg), palm-frond shadow lace on road and sand |
-| Textured area lights | at dusk: neon tubes, lit sign boxes, string lights, windows, headlights — emissive meshes and area lights, not point lights |
-| Diffuse bounce (GI) | shaded places lit only by bounce: bridge underside lit by water, shop porch, under the tiki hut, coloured walls bleeding onto the ground |
-| Glossy reflections | water, wet sand, glass, boat gelcoat, wet asphalt; reflections of things outside the frame |
-| Sky, clouds, lit fog | time-of-day sky, big Florida cumulus, humid haze with aerial perspective, light shafts; local lights visible in haze at dusk |
-| Water | depth-driven absorption (white sand -> aqua -> turquoise -> deep blue), Fresnel, wave-bent refraction, shoreline foam, wet sand, caustic dapple on the seabed, sun glitter, cloud reflections, boat wake |
-| Film treatment | exposure, bloom, mild lens flare, depth of field, vignette, grain, colour grade on a filmic tone map |
+| Geometry & LOD | High-density detail near cameras, simplified horizon silhouettes, displaced sand, rock, and water meshes |
+| Direct light & shadows | Single analytical sun lamp (~0.53°–0.55° angular diameter), crisp contact shadows softening over distance, palm-frond shadow patterns on asphalt and sand |
+| Practical area lights | Emissive neon tubes, sign boxes, string bulbs, lit windows, and area fixtures active at dusk |
+| Diffuse GI | Shaded areas lit purely by bounce: concrete bridge soffit lit by turquoise channel water, bait-shop porch ceiling, under-tiki shade, painted-wall color bleed |
+| Glossy reflections | Water surface, wet sand, window glass, fiberglass gelcoat, damp asphalt, and off-screen reflections |
+| Sky, clouds & haze | Time-of-day sky domes/gradients, thin volumetric coastal haze for aerial perspective, dusk light scatter |
+| Water | Depth-based volume absorption (white sand → aqua → turquoise → deep blue), Fresnel, IOR 1.33 refraction, shoreline foam, wet sand, seabed caustics, sun glitter, boat wake |
+| Film treatment | Scene-linear exposure trim, bloom, subtle flare, depth of field, halation, vignette, grain, and color grade before AgX tone mapping |
 
-Characters (skin, hair) are out of scope.
+Characters (skin, hair, crowds) are out of scope.
 
-## 2. Files and conventions
+## 2. Directory Layout & Conventions
 
-`ROOT` = the directory containing this file. **The path contains spaces — always quote it.**
-Never hardcode ROOT in scripts; derive it (`common.ROOT`).
+`ROOT` is the repository root containing this file. Scripts derive it via `common.ROOT` rather than hardcoding paths.
 
-```
-ROOT/SCENE_SPEC.md            this file
-ROOT/scripts/common.py        shared helpers (see section 5) — import it, do not fork it
-ROOT/scripts/build_<name>.py  one generator script per asset; re-running it rebuilds the asset from nothing
-ROOT/assets/<name>.blend      output of build_<name>.py
-ROOT/assets/lib_materials.blend   shared PBR material library (section 6)
-ROOT/assets/lib_props.blend       imported third-party models, normalised
-ROOT/previews/<name>_*.png    preview renders of each asset
-ROOT/textures/                generated maps (heightmap, masks, baked skies)
-ROOT/scene/keys_scene.blend   the assembled master scene
-ROOT/renders/                 final stills
-ROOT/reports/<name>.md        each agent's short final report
-```
-
-Headless Blender (use this for asset work; several agents share this machine):
-
-```
-"/Applications/Blender.app/Contents/MacOS/Blender" -b --factory-startup --python "<ROOT>/scripts/build_x.py"
+```text
+ROOT/SCENE_SPEC.md                Master scene specification
+ROOT/scripts/common.py            Shared Blender utilities (see Section 5)
+ROOT/scripts/build_<name>.py      Standalone generator script per asset
+ROOT/assets/<name>.blend          Generated asset library
+ROOT/assets/lib_materials.blend   Shared box-projected PBR material library (Section 6)
+ROOT/assets/lib_props.blend       Normalized CC0 Poly Haven prop library
+ROOT/previews/<name>_*.png        Isolated asset preview renders
+ROOT/textures/                    Heightmaps, land-cover masks, wave slopes, skies
+ROOT/scene/keys_scene.blend       Assembled master scene
+ROOT/renders/                     Rendered EXRs, final stills, and film frames
+ROOT/reports/<name>.md            Per-asset build notes and caveats
 ```
 
-Machine: MacBook Pro M4 Pro, 24 GB unified memory, Metal GPU, ~40 GB free disk, shared by
-several agents at once. So: preview renders at most 960x540 and 64 samples with denoising,
-never leave a Blender process running, never render in a loop, no textures above 2k unless
-told, keep each asset .blend under ~150 MB, do not write `.blend1` backups
-(`bpy.context.preferences.filepaths.save_version = 0`).
+### Headless Blender Invocation
 
-Units: metres, Blender default (unit scale 1). **+X = east, +Y = north, +Z = up, sea level
-z = 0.** Angles in this file are compass bearings (0 = north = +Y, 90 = east = +X).
-
-Naming: objects `PascalCase_With_Underscores`, materials `M_*`, node groups `NG_*`,
-collections `AST_<asset>` for an asset's root collection, lights in a child collection
-`LGT_<asset>`, cameras `CAM_*`. Apply scale on every mesh (scale 1,1,1) — shared materials
-use object-space box projection in metres and break on scaled objects.
-
-Reusable assets (shop, palm, boat, pole, prop): origin at the centre of the ground contact,
-z = 0 at ground/waterline, long axis along +X, "front" facing +Y, one root Empty or a single
-collection so it can be instanced. Layout-bound structures (terrain, water, road, bridges)
-are built directly in world coordinates.
-
-## 3. Blender 5.3 notes
-
-Your API memory is probably from 3.x/4.x. Blender 5.3 differs. When something raises, do not
-guess twice — introspect: `dir(x)`, `x.bl_rna.properties.keys()`,
-`[i.identifier for i in T.bl_rna.properties['p'].enum_items]`, `node.inputs.keys()`.
-Never drop a feature because of an API error; find the 5.3 way.
-
-Known so far (verified headless on this machine):
-- Cycles device: `prefs.compute_device_type = 'METAL'`, device `Apple M4 Pro (GPU - 16 cores)`. `common.enable_gpu()` does it.
-- Sky Texture `sky_type` enum: `SINGLE_SCATTERING`, `MULTIPLE_SCATTERING`, `PREETHAM`, `HOSEK_WILKIE` (no `NISHITA`).
-- `scene.node_tree` does not exist. `scene.compositing_node_group` exists but warns it is deprecated for 6.0 — introspect `bpy.types.Scene` for the current compositor API before building compositor nodes.
-- `World.use_nodes` / `Material.use_nodes` are deprecated (node trees always exist).
-- Principled BSDF socket names: `Base Color`, `Metallic`, `Roughness`, `IOR`, `Alpha`, `Normal`, `Subsurface Weight`, `Specular IOR Level`, `Transmission Weight`, `Coat Weight`, `Sheen Weight`, `Emission Color`, `Emission Strength` — verify with `bsdf.inputs.keys()`.
-- EEVEE engine id is `BLENDER_EEVEE`; Cycles is `CYCLES`.
-- `import openvdb` and `numpy` (2.x) work inside Blender's Python. PIL is not installed anywhere; use `bpy.data.images` + numpy for image I/O. `ffmpeg` is at `/opt/homebrew/bin/ffmpeg`.
-- View transform enum is dynamic; set `scene.view_settings.view_transform = 'AgX'` inside try/except and print the valid values on failure.
-- Find shader nodes by `node.type`, never by display name, except nodes you named yourself.
-- Dynamic enums introspect as empty or `['NONE']` (`render.engine` lists only `BLENDER_EEVEE`; `view_transform`, `cycles.denoiser`, Cycles `compute_device_type` list nothing), yet `'CYCLES'`, `'AgX'`, `'OPENIMAGEDENOISE'`, `'METAL'` assign fine. Assign inside try/except and read valid values from the TypeError message.
-- Sky Texture `sun_rotation` equals the compass bearing (0 = sun toward +Y, 90 = toward +X). The writable `sun_direction` property is ignored by Cycles; set `sun_rotation`/`sun_elevation`.
-- Sky MULTIPLE_SCATTERING at strength 1 is physically scaled: horizontal sky irradiance ~18.6 (sun 58 deg), ~7.5 (7 deg), ~0.09 (-5 deg); the sun disc is ~149 normal irradiance at 58 deg. Exposure is about -4.6 for day, +4.5 for dusk (see `common.PRESETS`).
-- AgX looks are `'None'`, `'Very High Contrast'` ... `'Very Low Contrast'` (no `'AgX - Punchy'`).
-- `read_factory_settings()` resets preferences too, so call `enable_gpu()` after `reset_scene()`.
-- First Metal render on the machine compiles kernels (~90 s, once). After that a 960x540, 48 spp preview takes ~2 s.
-- Appending (`libraries.load(link=False)`) leaves an empty entry in `bpy.data.libraries`. `common` removes it.
-- Blender exits 0 even when a `--python` script raises. Wrap the script and call `os._exit(1)` on failure (see `build_smoketest.py`).
-- New materials already contain Principled BSDF + Material Output.
-
-## 4. World layout (metres)
-
-Highway centreline is the line y = 0, running west -> east. North (+Y) is the calm **bay
-side** (shallow flats, mangrove islets, sunset side). South (-Y) is the **ocean side** (beach,
-sandbar, deeper blue).
-
-### 4.1 Road profile — `common.road_z(x)`
-
+```bash
+"/Applications/Blender.app/Contents/MacOS/Blender" -b --factory-startup --python "<ROOT>/scripts/build_<name>.py"
 ```
-S(t) = smoothstep, clamped to [0,1]
-road_z(x) = 2.0 + 2.5*( S((x+60)/80) - S((x-340)/80) ) + 4.5*sin(pi*clamp((x-20)/320,0,1))**2
+
+### Coordinates, Units & Naming
+
+- **Units:** Meters, Blender default unit scale (`1.0`).
+- **Axes:** `+X` = east, `+Y` = north, `+Z` = up, sea level `z = 0`.
+- **Bearings:** Compass degrees (`0°` = north `+Y`, `90°` = east `+X`).
+- **Naming:**
+  - Objects: `PascalCase_With_Underscores`
+  - Materials: `M_*` (emissives: `M_Emis_*`)
+  - Node groups: `NG_*`
+  - Asset root collections: `AST_<asset>`
+  - Light child collections: `LGT_<asset>`
+  - Cameras: `CAM_*`
+- **Transforms:** Apply scale `(1, 1, 1)` on every mesh so object-space box-projected materials maintain real-world scale.
+- **Asset origins:** Reusable assets (shop, palms, boats, poles, props) place origin at ground/waterline center (`z = 0`), long axis along `+X`, front facing `+Y`, grouped under one root Empty or collection for instancing. Site-specific structures (terrain, water, highway, bridges) are authored directly in world coordinates.
+- **File hygiene:** Disable `.blend1` backups (`save_version = 0`), cap textures at 2K unless required, and keep individual asset `.blend` files under ~150 MB.
+
+### Execution & Hardware Limits
+
+Reference workstation: MacBook Pro (Apple M4 Pro, 16-core Metal GPU, 24 GB unified memory).
+
+- Importing `common` in headless Blender acquires one of four machine-wide slot locks.
+- Headless renders default to CPU because each Metal context reserves ~5.5 GB of graphics memory. For heavy GPU renders, bakes, or finals, prefix commands with `KEYS_GPU=1` to acquire the exclusive GPU lock via `common.enable_gpu()`.
+- Keep isolated asset previews at `960×540`, `48–64` samples with denoising.
+
+## 3. Blender 5.3 API Notes
+
+Verified behavior on Blender 5.3 (macOS Metal / Linux OptiX):
+
+- **Cycles backend:** `prefs.compute_device_type = 'METAL'` (`Apple M4 Pro (GPU - 16 cores)`) via `common.enable_gpu()`. First Metal kernel compile takes ~90 s once; subsequent `960×540` 48 spp previews finish in ~2 s.
+- **Sky Texture:** `sky_type` supports `SINGLE_SCATTERING`, `MULTIPLE_SCATTERING`, `PREETHAM`, `HOSEK_WILKIE` (no `NISHITA`). `sun_rotation` follows compass bearing (`0` = `+Y`, `90` = `+X`); `sun_direction` is ignored by Cycles.
+- **Sky irradiance:** `MULTIPLE_SCATTERING` at strength `1.0` produces ~18.6 horizontal irradiance at 58° elevation (~149 normal sun disc), ~7.5 at 7°, and ~0.09 at −5°. Calibrated exposures are roughly `−4.6` (day) and `+4.5` (dusk); see `common.PRESETS`.
+- **Compositor:** `scene.node_tree` has been removed. Check `bpy.types.Scene` / `scene.compositing_node_group` when scripting compositor graphs.
+- **Deprecated flags:** `World.use_nodes` and `Material.use_nodes` are deprecated; node trees always exist, and new materials initialize with `Principled BSDF` + `Material Output`.
+- **Principled BSDF sockets:** `Base Color`, `Metallic`, `Roughness`, `IOR`, `Alpha`, `Normal`, `Subsurface Weight`, `Specular IOR Level`, `Transmission Weight`, `Coat Weight`, `Sheen Weight`, `Emission Color`, `Emission Strength`.
+- **Engine IDs & dynamic enums:** EEVEE is `BLENDER_EEVEE`; Cycles is `CYCLES`. Several dynamic enums (`render.engine`, `view_transform`, `cycles.denoiser`, `compute_device_type`) introspect as empty or `['NONE']` even though `'CYCLES'`, `'AgX'`, `'OPENIMAGEDENOISE'`, and `'METAL'` assign cleanly. Look up shader nodes by `node.type` rather than localized display name.
+- **AgX looks:** `'None'`, `'Very High Contrast'` through `'Very Low Contrast'` (no `'AgX - Punchy'`).
+- **Python environment:** `openvdb` and `numpy` 2.x are bundled in Blender's Python; `PIL` is not installed (use `bpy.data.images` + `numpy`). `ffmpeg` is expected at `/opt/homebrew/bin/ffmpeg`.
+- **Factory reset & exit codes:** `read_factory_settings()` resets preferences, so call `common.enable_gpu()` after `reset_scene()`. Appending with `libraries.load(link=False)` leaves an empty library datablock that `common` strips. Because headless Blender exits `0` on unhandled Python exceptions, scripts should trap errors and call `os._exit(1)`.
+
+## 4. World Layout (Meters)
+
+The highway centerline runs west to east along `y = 0`. North (`+Y`) is the calm **bay side** (seagrass flats, mangrove islets, sunset view). South (`-Y`) is the **ocean side** (sand beach, sandbar spit, open water).
+
+### 4.1 Road Profile — `common.road_z(x)`
+
+```text
+S(t)      = smoothstep(clamp(t, 0, 1))
+road_z(x) = 2.0 + 2.5 * (S((x + 60) / 80) - S((x - 340) / 80)) + 4.5 * sin(pi * clamp((x - 20) / 320, 0, 1))**2
 ```
-2.0 m on land, 4.5 m at both abutments (x = 20 and x = 340), 9.0 m crest at x = 180.
 
-Road section: asphalt 11.0 m wide on land (|y| <= 5.5): two 3.6 m lanes, double yellow centre
-line (two 0.10 m lines, 0.10 m gap), white 0.15 m edge lines at |y| = 3.65, paved shoulders.
-Then 2.5 m of crushed-limestone shoulder falling to natural grade. Traffic drives on the
-right: eastbound lane is y in [-3.6, 0].
+- Elevation: `2.0 m` on land, `4.5 m` at both bridge abutments (`x = 20` and `x = 340`), `9.0 m` crest at `x = 180`.
+- Cross-section on land: `11.0 m` asphalt (`|y| <= 5.5`) with two `3.6 m` lanes, double yellow centerline (two `0.10 m` lines, `0.10 m` gap), `0.15 m` white edge lines at `|y| = 3.65`, paved shoulders, and `2.5 m` crushed-limestone shoulders sloping to grade. Right-hand traffic (eastbound `y ∈ [-3.6, 0]`).
 
-### 4.2 Heron Cut Bridge (new highway bridge)
+### 4.2 Heron Cut Bridge
 
-Deck x = 20 .. 340, 12.0 m wide (|y| <= 6), top surface follows `road_z`. Concrete barriers
-0.4 m wide, 0.85 m tall along both edges. Precast segmental box girder ~2.1 m deep. Nine equal
-spans of 35.56 m, so 8 piers at x = 20 + 320*k/9 for k = 1..8 (55.6, 91.1, 126.7, 162.2,
-197.8, 233.3, 268.9, 304.4); the centre span 162.2 .. 197.8 is the navigation span over the
-channel. Each pier: column(s) + cap beam + a large waterline footing
-(about 7 x 4.5 m, top at z = +1.0, bottom below the seabed). Abutments with wing walls and
-coral-rock riprap at both ends.
+- Deck: `x = 20..340`, `12.0 m` wide (`|y| <= 6`), following `road_z(x)`.
+- Barriers: `0.4 m` wide, `0.85 m` tall concrete parapets on both edges.
+- Structure: precast segmental box girder (~`2.1 m` deep), nine equal spans of `35.56 m`, eight piers at `x = 20 + 320*k/9` (`k = 1..8`; center navigation span `162.2..197.8`).
+- Piers: column(s), cap beam, and waterline footing (~`7 × 4.5 m`, top `z = +1.0`, extending below seabed). Wing-wall abutments with coral-rock riprap at both ends.
 
-### 4.3 Old railway viaduct (derelict, now a fishing pier)
+### 4.3 Derelict Railway Viaduct (Fishing Pier)
 
-Centreline y = +30, deck top z = 5.2 (flat), 6.0 m wide. Concrete arches every 16 m (clear
-span ~13 m, piers ~3 m thick), springline z ~ 0.6, arch crown intrados z ~ 4.0. Runs
-x = -10 .. 150 (10 spans), then a **missing section** (x = 150 .. 182, removed so boats can
-pass — broken ends, exposed rebar), then x = 182 .. 374 (12 spans, landing on the far key).
-The first spans (x = -10 .. ~33) stand on land. The west end at x = -10 is a blunt abutment
-with a timber stair down to the ground (z ~ 1.2) toward -X; there is no approach embankment.
-West section is the fishing pier (railing, a few lamp posts, benches). East section is
-abandoned (shrubs growing on the deck).
+- Centerline `y = +30`, flat deck top `z = 5.2`, width `6.0 m`.
+- Concrete arches every `16 m` (`~13 m` clear span, `~3 m` pier thickness, springline `z ≈ 0.6`, crown intrados `z ≈ 4.0`).
+- West span: `x = -10..150` (10 spans), intact fishing pier with railings, gooseneck lamps, benches, and a timber access stair at the west abutment (`x = -10`, descending toward `-X` to `z ≈ 1.2`).
+- Removed channel gap: `x = 150..182` (broken concrete ends, exposed rebar, barricade).
+- East span: `x = 182..374` (12 spans onto the far key), derelict deck with broken kerbs and encroaching scrub.
 
-### 4.4 Home key (Little Heron Key) shoreline, approximate polygon (x, y)
+### 4.4 Home Key (Little Heron Key)
 
+Approximate shoreline polygon `(x, y)`:
+
+```text
+(-700, 95) (-420, 100) (-260, 88) (-150, 74) (-70, 62) (-20, 58) (10, 50) (30, 36) (40, 14)
+(36, -8) (18, -26) (-20, -40) (-80, -52) (-180, -62) (-320, -66) (-700, -70)
 ```
-(-700,95) (-420,100) (-260,88) (-150,74) (-70,62) (-20,58) (10,50) (30,36) (40,14)
-(36,-8) (18,-26) (-20,-40) (-80,-52) (-180,-62) (-320,-66) (-700,-70)
-```
-Flat: natural ground z = 0.9 .. 1.5, gentle noise. Ocean-side shore from (-80,-52) to (36,-8)
-is a sand beach, slope about 1:12. Bay-side shore west of x = -70 is mangrove fringe on mud.
-Bay-side shore x = -62 .. -6 is a vertical bulkhead (seawall) along the straight line
-y = 56, top z = 1.1, water in front 1.7 m deep (the boat basin). The dock agent builds the
-wall face and cap; the terrain just drops steeply there.
 
-Features:
-- **Parking pad** (limestone gravel): x in [-62,-16], y in [9,37], z = 1.5, with an apron to the road.
-- **Bait shop**: footprint 14 x 9 m centred (-35, 44), long axis along X, floor z = 1.6, covered porch/deck on the north side reaching the bulkhead.
-- **Dock**: main pier from (-30, 56) north to (-30, 92), 2.4 m wide, deck z = 1.2, T-head 14 x 3 m at the end, two finger piers on the east side. Tiki hut on shore at (-52, 51).
-- **Boat basin** (dredged): x in [-52,-6], y in [58,102], seabed z = -1.7. **Dredged channel** 9 m wide, z = -2.3, from the basin north-east to (125, 150) then east into the main channel. Dredged cuts read dark blue against the pale flats.
-- **Sandbar spit**: from the tip (36,-8) trending east-south-east to (110,-50), 14 m wide, crest z = +0.15 at the root falling to -0.25 at the far end.
-- **Stilt houses** (background): around (-165,-34) and (-235,-36), pastel, on the ocean side.
+- Interior ground: flat `z = 0.9..1.5` with subtle noise.
+- Ocean beach (`(-80, -52)` to `(36, -8)`): pale sand sloping ~`1:12`.
+- Bay shoreline: mangrove mud fringe west of `x = -70`; vertical seawall bulkhead along `y = 56` for `x = -62..-6` (cap `z = 1.1`, `1.7 m` basin depth in front).
+- **Parking pad:** crushed limestone, `x ∈ [-62, -16]`, `y ∈ [9, 37]`, `z = 1.5`, with highway apron.
+- **Bait shop (`Heron's Bait & Tackle`):** `14 × 9 m` footprint centered at `(-35, 44)`, long axis along `+X`, floor `z = 1.6`, north porch meeting the bulkhead.
+- **Timber dock & tiki hut:** main pier from `(-30, 56)` north to `(-30, 92)`, `2.4 m` wide, deck `z = 1.2`, `14 × 3 m` T-head, two east finger piers; thatched tiki hut onshore at `(-52, 51)`.
+- **Boat basin & dredged channel:** basin `x ∈ [-52, -6]`, `y ∈ [58, 102]` (`z = -1.7`); `9 m` wide dredged cut (`z = -2.3`) running northeast to `(125, 150)` and east into the main channel.
+- **Sandbar spit:** root at `(36, -8)` trending ESE to `(110, -50)`, `14 m` wide, crest falling from `z = +0.15` to `-0.25`.
+- **Stilt houses:** pastel raised cottages along the ocean side near `(-165, -34)` and `(-235, -36)`.
 
-### 4.5 Water depths (seabed z)
+### 4.5 Bathymetry (Seabed `z`)
 
-- Bay flats (north): -0.4 .. -1.1, pale sand with dark seagrass patches and bright sand holes.
-- Main channel (Heron Cut): centred x = 180, runs north-south with a slight curve, ~90 m wide, z = -6.5 at the centre, soft banks.
-- Ocean side: -0.8 near shore, -3 by y = -200, -9 by y = -600.
-- Beyond the modelled seabed the water is simply deep.
+- **Bay flats (north):** `-0.4..-1.1 m`, pale carbonate sand with dark seagrass patches and bright sand holes.
+- **Main tidal channel (Heron Cut):** centered near `x = 180`, running roughly north–south, `~90 m` wide, `-6.5 m` center depth with sloped banks.
+- **Ocean side (south):** `-0.8 m` nearshore, `-3 m` at `y = -200`, `-9 m` at `y = -600`, dropping to deep water beyond.
 
-### 4.6 Far key and islets
+### 4.6 Far Key, Islets & Horizon
 
-Far key (road continues at z = 2.0 for x >= 420): tip (332,5); north shore (360,40) (480,75)
-(700,90) (1300,100); south shore (350,-25) (450,-55) (700,-65) (1300,-70).
-Mangrove islets in the bay, centre and radius: (150,210,32) (285,330,55) (-120,290,28)
-(470,240,40) (40,420,60) (-350,380,80) (700,420,120). Mud at z = 0.3, canopy 4 .. 7 m.
-Beyond 1.5 km: low silhouette keys to the east and north out to 6 km. Water plane reaches
-the horizon (radius >= 40 km).
+- **Far key:** highway returns to `z = 2.0` for `x >= 420`. Tip `(332, 5)`; north shore `(360, 40) (480, 75) (700, 90) (1300, 100)`; south shore `(350, -25) (450, -55) (700, -65) (1300, -70)`.
+- **Bay mangrove islets `(x, y, radius)`:** `(150, 210, 32)`, `(285, 330, 55)`, `(-120, 290, 28)`, `(470, 240, 40)`, `(40, 420, 60)`, `(-350, 380, 80)`, `(700, 420, 120)`. Mud base `z = 0.3`, canopy `4..7 m`.
+- **Horizon:** low silhouette keys `1.5..6 km` east and north; water plane extends to `>= 40 km` radius.
 
 ### 4.7 Utilities
 
-Pole line on the south side: y = -11 on land, poles every 45 m; it crosses the water at
-y = -14 on concrete piles every 64 m. Three phase wires on a crossarm, a neutral and a
-comms cable below, visible catenary sag.
+Power pole line runs along the south side (`y = -11` on land, `45 m` spacing; crosses the channel at `y = -14` on concrete piles every `64 m`). Three phase conductors on a crossarm, plus neutral and communications cables below with catenary sag.
 
-### 4.8 Sun and time-of-day presets
+### 4.8 Lighting Presets
 
-| preset | sun bearing | elevation | mood |
+| Preset | Sun bearing | Elevation | Character |
 |---|---|---|---|
-| `day` | 215 (SSW) | 58 | hard tropical light, turquoise water at its best |
-| `golden` | 285 (WNW) | 7 | sun low over the bay, long shadows, warm haze |
-| `dusk` | 295 | -5 | blue hour, orange horizon band, every practical light on |
+| `day` | `215°` (SSW) | `58°` | High tropical sun, crisp shadows, maximum water clarity |
+| `golden` | `285°` (WNW) | `7°` | Low sun over the bay, long shadows, warm coastal haze |
+| `dusk` | `295°` | `-5°` | Blue hour, western afterglow, all practical lights enabled |
 
-Sun direction vector for bearing b, elevation e: `(sin b * cos e, cos b * cos e, sin e)`.
+Unit vector toward the sun: `(sin(b) * cos(e), cos(b) * cos(e), sin(e))`.
 
-### 4.9 Cameras (starting points; refine by eye)
+### 4.9 Primary Camera Rig
 
-| name | location | look at | lens | intent |
+| Camera | Location | Target | Lens | Framing |
 |---|---|---|---|---|
-| CAM_A_Aerial | (-185,165,46) | (120,5,2) | 28 | establishing: shop, dock, both bridges receding, flats |
-| CAM_C_Sunset | (0,50,1.6) | (-200,105,3) | 50 | golden: palms, dock, tiki silhouettes, sun glitter on the bay |
-| CAM_D_Road | (-150,-1.8,3.4) | (150,0,8) | 60 | driver's view climbing toward the bridge crest |
-| CAM_E_UnderBridge | (60,-3,0.9) | (300,8,3) | 24 | bounce-lit underside, piers, water |
-| CAM_F_Beach | (-10,-38,0.5) | (120,-20,3) | 35 | wet sand, sandbar, piers, leaning palm |
-| CAM_G_ShopDusk | (-18,22,1.6) | (-38,44,3) | 35 | dusk: neon, headlights in haze, porch |
-| CAM_H_Top | (40,40,230) | straight down | 35 | drone top-down: water colour map, bridge shadows |
+| `CAM_A_Aerial` | `(-185, 165, 46)` | `(120, 5, 2)` | `28 mm` | Establishing aerial over shop, pier, both bridges, and flats |
+| `CAM_C_Sunset` | `(0, 50, 1.6)` | `(-200, 105, 3)` | `50 mm` | Golden hour / dusk from pier end into the sun glitter |
+| `CAM_D_Road` | `(-150, -1.8, 3.4)` | `(150, 0, 8)` | `60 mm` | Driver's view climbing toward Heron Cut Bridge |
+| `CAM_E_UnderBridge` | `(60, -3, 0.9)` | `(300, 8, 3)` | `24 mm` | Bounce-lit bridge underside, piers, viaduct, and water |
+| `CAM_F_Beach` | `(-10, -38, 0.5)` | `(120, -20, 3)` | `35 mm` | Wet sand, kayak, leaning palm, sandbar, and bridge |
+| `CAM_G_ShopDusk` | `(-18, 22, 1.6)` | `(-38, 44, 3)` | `35 mm` | Dusk bait shop with neon signage and string lights |
+| `CAM_H_Top` | `(40, 40, 230)` | Straight down | `35 mm` | Top-down water absorption map and bridge shadows |
 
-## 5. `scripts/common.py` interface
+*(Additional cameras `CAM_I_Houses`, `CAM_J_Viaduct`, `CAM_K_DockDrone`, and `CAM_L_ShopWater` are placed by `scripts/asm_dress.py`.)*
+
+## 5. `scripts/common.py` Interface
 
 ```python
-ROOT, ASSETS, PREVIEWS, TEXTURES, SCENE_DIR, RENDERS, REPORTS      # pathlib.Path
-reset_scene()                       # empty file, metres, no backups
-enable_gpu()                        # Cycles on Metal
-road_z(x)                           # float or numpy array
-smoothstep(t)
-sun_dir(bearing_deg, elev_deg)      # unit vector toward the sun
+ROOT, ASSETS, PREVIEWS, TEXTURES, SCENE_DIR, RENDERS, REPORTS  # pathlib.Path
+reset_scene()                                # Empty scene, meters, save_version=0
+enable_gpu()                                 # Configure Cycles Metal/GPU backend
+road_z(x)                                    # Float or NumPy array elevation profile
+smoothstep(t)                                # Clamped cubic Hermite interpolation
+sun_dir(bearing_deg, elev_deg)               # Unit vector toward sun
 get_material(name, color=(.5,.5,.5), roughness=.6, metallic=0.0)
-    # appends M_<name> from assets/lib_materials.blend if present, otherwise
-    # returns/creates a plain placeholder with that name. Always go through this.
-emissive_material(name, color, strength)
-    # M_Emis_<name>: emission strength = strength * value of a Value node named "LIGHTS_ON"
+                                             # Appends M_<name> from lib_materials.blend or creates placeholder
+emissive_material(name, color, strength)     # M_Emis_<name> multiplied by Value node "LIGHTS_ON"
 new_collection(name, parent=None)
 link_obj(obj, coll)
-apply_scale(obj)
+apply_scale(obj)                             # Data-level scale bake preserving children
 mesh_from_pydata(name, verts, faces, coll=None, smooth=False)
-setup_preview(time='day', ground=True)   # sky + sun for that preset, AgX, Cycles preview settings, optional ground plane
-add_camera(name, loc, target, lens=35)   # creates camera aimed at target, makes it active
-render_preview(path, res=(960,540), samples=48)
-save_blend(path)                    # saves, packing generated images
-append_collection(blend_path, coll_name)   # returns the appended collection
+setup_preview(time="day", ground=True)       # Isolated asset preview rig (Cycles + AgX)
+add_camera(name, loc, target, lens=35)
+render_preview(path, res=(960, 540), samples=48)
+save_blend(path)                             # Saves .blend with packed generated textures
+append_collection(blend_path, coll_name)
 ```
 
-`setup_preview` is only for judging an asset in isolation. The master scene has its own
-lighting.
+### Practical Lighting & Per-Object Tinting
 
-Practical-light convention (lets one switch turn the whole scene's lights on at dusk):
-- every emissive material is named `M_Emis_*` and multiplies its strength by a Value node
-  named `LIGHTS_ON` (default 1.0 in asset files);
-- every light object lives in a collection named `LGT_*`.
+- **Master dusk switch:** Every emissive shader is prefixed `M_Emis_*` and scales emission by a Value node named `LIGHTS_ON` (`1.0` in asset libraries); every light object resides in a `LGT_*` collection. `asm_time.set_time()` toggles both cleanly.
+- **Tintable materials:** `M_Wood_Painted`, `M_Metal_Painted`, `M_Plastic_Tint`, and `M_Stucco_Painted` read base color from `Object Info → Color`, allowing per-object variation via `obj.color = (r, g, b, 1.0)`.
 
-Tintable materials (`M_Wood_Painted`, `M_Metal_Painted`, `M_Plastic_Tint`, `M_Stucco_Painted`)
-take their colour from the object's `color` (Object Info node). Set `obj.color = (r,g,b,1)`.
+## 6. Shared Material Library (`assets/lib_materials.blend`)
 
-## 6. Shared material library (`assets/lib_materials.blend`)
+All shared materials use object-space box projection in meters (no UVs required), sourced from Poly Haven CC0 PBR sets where available:
 
-All use object-space box projection at real-world scale (no UVs needed), built from Poly
-Haven CC0 PBR sets where a good one exists:
+- **Terrain & stone:** `M_Sand_Beach`, `M_Limestone_Gravel`, `M_Coral_Rock`, `M_Asphalt`, `M_Concrete_New`, `M_Concrete_Old`
+- **Wood & thatch:** `M_Wood_Dock`, `M_Wood_Painted`, `M_Wood_Pile`, `M_Thatch`, `M_Rope`, `M_Bark_Palm`
+- **Metals & finishes:** `M_Metal_Corrugated`, `M_Metal_Galvanized`, `M_Metal_Rust`, `M_Metal_Painted`, `M_Chrome`
+- **Synthetics & glass:** `M_Plastic_Tint`, `M_Rubber`, `M_Glass_Window`, `M_Fiberglass_White`, `M_Stucco_Painted`
 
-`M_Sand_Beach` `M_Limestone_Gravel` `M_Coral_Rock` `M_Asphalt` `M_Concrete_New`
-`M_Concrete_Old` `M_Wood_Dock` `M_Wood_Painted` `M_Wood_Pile` `M_Metal_Corrugated`
-`M_Metal_Galvanized` `M_Metal_Rust` `M_Metal_Painted` `M_Plastic_Tint` `M_Rubber`
-`M_Glass_Window` `M_Thatch` `M_Rope` `M_Bark_Palm` `M_Fiberglass_White` `M_Chrome`
-`M_Stucco_Painted`
+Asset-specific shaders (foliage, water, decals, signage) are authored per asset with the `M_` prefix.
 
-Use these names through `common.get_material`. If the library is not there yet you get a
-flat placeholder of the same name; assembly swaps in the real one by name. Asset-specific
-materials (leaves, water, signage, decals) are yours to author; prefix them `M_`.
+## 7. Modeling & Authoring Standards
 
-## 7. Quality bar
-
-Target is photoreal, shot like a film still — not low-poly, not stylised.
-- Real-world dimensions. A door is 2.0 x 0.9 m, a porch post 0.14 m, a dock plank 0.14 m wide with gaps, a barrier 0.85 m tall.
-- Nothing perfectly straight, clean or uniform: bevel hard edges, sag roofs slightly, weather the paint, stain the concrete at drips and at the waterline, rust the metal, jitter repeated things.
-- Silhouette first, then mid-scale detail (trim, fascia, hardware, joints), then surface.
-- Look at your own previews critically, at least three build -> render -> critique rounds. Read the PNG with the Read tool; say what looks fake and fix it.
-- Polygon budgets are per brief. Prefer instancing for repeats.
-
-## 7b. Work protocol for headless asset agents
-
-1. Read this whole file, then `scripts/common.py` (read it, do not edit it; if it has a bug,
-   work around it locally and say so in your report).
-2. **Do not touch the live Blender / Blender MCP tools** unless your brief says you own it.
-   Work only through the headless command in section 2. Do not download anything.
-3. Write `scripts/build_<name>.py`. It must run from nothing: `common.reset_scene()`, build,
-   render previews, `common.save_blend(ASSETS/'<name>.blend')`. Keep generator parameters
-   (sizes, counts, seeds, colours) as constants at the top. Use a fixed random seed.
-   Split into several modules if it grows past ~800 lines.
-4. Previews: `common.setup_preview(...)`, a few `common.add_camera` angles (one overall, the
-   rest close enough to judge detail and materials), `common.render_preview` to
-   `previews/<name>_<view>.png`. Read them with the Read tool and critique like a supervisor
-   who will reject anything that looks like a toy. At least three rounds. Also render one
-   `golden` or `dusk` preview if your asset has lights.
-5. A run should take well under two minutes; while iterating on one part, add a switch to
-   skip the rest. Kill any Blender process you started that hangs. One Blender at a time.
-   **Blender slots and devices:** `import common` in a background Blender blocks until one
-   of 4 machine-wide slots is free (it prints a "waiting for a free Blender slot" line).
-   Every script that runs Blender must import common first. Headless renders run on the
-   **CPU** by default: each headless Cycles/Metal process reserves ~5.5 GB of graphics
-   memory even for one cube, and a few at once thrashed this 24 GB machine. Never enable
-   Metal yourself; go through `common.enable_gpu()`. For a job that truly needs the GPU
-   (heavy volumetrics, bakes, finals) prefix the command with `KEYS_GPU=1`; it then waits
-   for one exclusive machine-wide GPU lock. Give Blender commands a 600000 ms timeout or
-   run them in the background; queueing is not a hang. Never start several Blenders at once.
-6. Only write inside `scripts/`, `assets/`, `previews/`, `textures/`, `reports/`, and only
-   files that belong to your asset. Never delete or overwrite another agent's files.
-7. Before finishing: re-run the full script once from clean, confirm the `.blend` opens
-   headless and contains the collections you promise, print total triangle count, write the
-   report.
-
-## 8. Final report (write to `reports/<name>.md` and return the same text)
-
-Keep it under 40 lines: what exists (objects, collections, dimensions, tri counts), how to
-re-run it, tunable parameters, material names used, what still looks wrong or unfinished,
-and any deviation from this spec.
+- **Real-world scale:** Doors `2.0 × 0.9 m`, porch posts `0.14 m`, dock planks `0.14 m` with drainage gaps, bridge barriers `0.85 m` tall.
+- **Surface weathering:** Bevel hard edges, introduce slight roof sag and post jitter, weather painted wood, stain concrete along drip lines and waterlines, and corrode exposed marine steel.
+- **Determinism:** Every generator (`scripts/build_<name>.py`) uses a fixed random seed, keeps tunable constants at the top of the file, and rebuilds its target `.blend` from an empty scene cleanly.
+- **Build reports:** Each asset documents its collections, object/triangle counts, rerun command, tunables, and known caveats in `reports/<name>.md`.
